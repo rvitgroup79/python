@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <?php include "head-tag.php"; ?>
+    <link rel="canonical" href="https://rvtechnologies.com/training.html" />
+   <title>Best Industrial Training Company |  RV Technologies</title>
+   <?php include "header-script.php"; ?>
+</head>
+<body>
+   <?php
+   $host = $_SERVER['REQUEST_URI'];
+$slug = "/training";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/training.html',TRUE,301);
+}
+$host = $_SERVER['REQUEST_URI'];
+$slug = "/training.html/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/training.html',TRUE,301);
+}
+$slug = "/training/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/training.html',TRUE,301);
+}
+   include "header-menu.php";
+   include "wp-load.php";
+   ?>
+
+<main id="main" class="site-main" role="main">
+    <section class="mad-sec mvp-sec training-sec" style="background-image:url(assets/images/training-banner.webp);">
+        <div class="container text-center">
+            <h1 class="h2">
+                <span>Corporate-Level <span class="mob-red"> Industrial Training </span></span> <br>
+                <span class=""> with Live Projects </span></h1>
+        </div>
+        <a class="hero-go-to" href="#GoToBottom">
+            <img src="assets/images/go-to.webp" alt="">
+        </a>
+    </section>
+
+
+    
+
+    <section id="GoToBottom"  class="training-courses-sec p-100">
+        <div class="container">
+            <div class="heading text-center pb-0">
+                <h2 class="common-heading">
+                    Explore <span class="clr-red">Our Courses</span>
+                </h2>
+                <p>Here at RV Technologies, we live by some core fundamental values, which
+                    define us as individuals and as a team. We work as one, with a single goal in mind - achieving
+                    successful outcomes for you. To this end, we have three fundamental values that we place above all else.
+                </p>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/web-design.webp)"></div>
+                        <div class="courses-content">
+                            <h4>Web Designing</h4>
+                            <p>Website Design, HTML5, CSS3, RWD, Bootstrap, Photoshop, Figma, jQuery</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/full-stack.webp)"></div>
+                        <div class="courses-content">
+                            <h4>Full Stack Development</h4>
+                            <p>Django, Laravel, HTML, CSS, React js, Angular, Vue.js, Mysql, SQLite, MongoDB</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                        <!-- <a class="courses-cta" href="https://rvtechnologies.com/contact-us/"><img src="assets/images/white-arrow.svg"></a> -->
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/java.webp)"></div>
+                        <div class="courses-content">
+                            <h4>Core & Advance JAVA</h4>
+                            <p>OOP, operators, exception handling, swing, threading, & collections, web services, DB connectivity, JSP, Servlets.</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/ai.webp)"></div>
+                        <div class="courses-content">
+                            <h4>Python & Artificial Intelligence</h4>
+                            <p>Python basics, NumPy, Pandas, Scikit-learn, Deep learning, Natural language processing (NLP), Data visualization</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/graphic-design.webp)"></div>
+                        <div class="courses-content">
+                            <h4>Graphic Designing</h4>
+                            <p>Introduction to Graphic Design, Design Software, Typography, Color Theory, Image Editing, Layout Design, Branding and Identity</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/ui-ux.webp)"></div>
+                        <div class="courses-content">
+                            <h4>UI/UX</h4>
+                            <p>Strategy and content, Wireframing and prototyping, Execution and analytics, Customer analysis, Design Research, Branding and graphic development.</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/digital-marketing.webp)"></div>
+                        <div class="courses-content">
+                            <h4>Digital Marketing</h4>
+                            <p>Page Title, Meta Description, Meta Tags, URL Structure, Content Optimization, H1, H2, H3,… H6 Tags, Keyword Density, Image Optimization.</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/php.webp)"></div>
+                        <div class="courses-content">
+                            <h4>PHP</h4>
+                            <p>Programming Basics, PHP Build in Functions, OOPs MVC, APIs, Security, Dependency Injection, Working with Databases</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/wordpress.webp)"></div>
+                        <div class="courses-content">
+                            <h4>WordPress</h4>
+                            <p>WordPress Installation, Woo-commerce, Payment Gateways, Themes, Plugins, Pages and Posts, Hosting, Database, Page or Website Builder, Templates </p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/laravel-course.webp)"></div>
+                        <div class="courses-content">
+                            <h4>Laravel</h4>
+                            <p>Laravel, MVC, Node.js Fundamentals, Express.js, DB Connectivity. RESTful APIs</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/marketing.webp)"></div>
+                        <div class="courses-content">
+                            <h4>Sales & Marketing</h4>
+                            <p>Online Bidding, Sales Management, Strategy, CRM, Communication, Social media marketing, Email marketing.</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/human-resources.webp)"></div>
+                        <div class="courses-content">
+                            <h4>Human Resource (HR)</h4>
+                            <p>Recruitment, Human resource management, Strategy, Industrial relations, Payroll.</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/app-dev.webp)"></div>
+                        <div class="courses-content">
+                            <h4>Mobile app Development</h4>
+                            <p>Swift, React Native, Flutter, Ionic, Kotlin, FlutterFlow</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/testing.webp)"></div>
+                        <div class="courses-content">
+                            <h4>Software Testing</h4>
+                            <p>Unit Testing, Integration Testing, System Testing, Functional Testing, Acceptance Testing, Smoke Testing, Regression Testing, Performance Testing, Security Testing, User Acceptance Testing</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4 mt-5">
+                    <div class="mvp-dev-box">
+                        <div class="courses-thumb" style="background-image: url(assets/images/system-admin.webp)"></div>
+                        <div class="courses-content">
+                            <h4>System Administration</h4>
+                            <p>Linux, Window, Mac, Hardware, Software</p>
+                            <a class="common-btn transparent-red" href="https://rvtechnologies.com/contact-us/">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+            </div>
+        </div>
+    </section>
+
+</main>
+<?php
+
+include "footer.php";
+
+?>

@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <?php include "head-tag.php"; ?>
+    <link rel="canonical" href="https://rvtechnologies.com/shopify-ecommerce-development-company.html" />
+    <meta name="description" content="RV Technologies is a globally renowned shopify development company that caters to small & large-scale ecommerce brands. Get custom Shopify web store development services.">
+    <meta name="title" content="Shopify Development Company | Shopify website development services">
+   <title>Shopify Development Company | Shopify website development services</title>
+   <?php include "header-script.php"; ?>
+</head>
+<body class="shopify-page">
+   <?php
+   $host = $_SERVER['REQUEST_URI'];
+$slug = "/shopify-ecommerce-development-company";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/shopify-ecommerce-development-company.html',TRUE,301);
+}
+$host = $_SERVER['REQUEST_URI'];
+$slug = "/shopify-ecommerce-development-company.html/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/shopify-ecommerce-development-company.html',TRUE,301);
+}
+$slug = "/shopify-ecommerce-development-company/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/shopify-ecommerce-development-company.html',TRUE,301);
+}
+   include "header-menu.php";
+   include "wp-load.php";
+   ?>
+
+
+
+<style type="text/css">
+    .shopify-page{
+        font-size: 18px;
+    }
+    .shopify-banner {
+        background-color: #151515;
+        background-position: center;
+        background-size: contain;
+        background-repeat: no-repeat;
+        padding: 170px 0 60px;
+        position: relative;
+    }
+    .shopify-banner:before {
+        content: "";
+        background: #151515;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: .85;
+    }
+    .shopify-banner .container{
+        position: relative;
+    }
+    .heroImg {
+        margin: 0vw -7vw 0vw -3vw;
+    }
+    .heroContent h1 {
+        font-size: 84px;
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.1;
+    }
+    h1.diff-font {
+        font-size: 45px;
+        font-weight: normal;
+        color: #B4C835;
+        font-style: italic;
+    }
+    .heroContent p {
+        color: #fff;
+    }
+    .heroContent .common-btn {
+        padding: 10px 25px;
+        font-size: 19px;
+        cursor: pointer;
+    }
+    .common-btn.green {
+        background-color: #B4C835;
+        font-weight: 700;
+        color: #151515;
+        margin-right: 5px;
+    }
+    .common-btn.border-button {
+        border: 1px solid #B4C835;
+        background: transparent;
+        font-weight: 700;
+        color: #B4C835;
+    }
+    .common-btn.border-button:hover {
+        color: #151515;
+    }
+    .s-buttons {
+        margin-top: 50px;
+    }
+    .clr-green{
+        color: #B4C835;
+    }
+    .growth-img {
+        padding: 40px 0 0;
+    }
+    .shopify-serv {
+        background: #fff;
+        padding: 30px;
+        border-radius: 13px;
+        border-bottom: 3px solid #b4c835;
+        box-shadow: 0px 0px 13px 0px rgba(0, 0, 0, 0.08);
+        margin-top: 24px;
+    }
+    .services-content h4, .whus-content h4{
+        font-size: 24px;
+        font-weight: 600;
+        margin: 20px 0 15px;
+        letter-spacing: -.3px;
+    }
+    .services-content p {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+    a.clr-green:hover{
+        color: #151515;
+    }
+    .expend-more {
+        display: block;
+    }
+    section.shopify-why-sec, .shopify-review-sec {
+        background-size: cover;
+        background-position: center;
+        position: relative;
+    }
+    .shopify-why-col {
+        padding: 150px 0 80px;
+        max-width: 570px;
+        margin-left: auto;
+    }
+    .shopify-why-col h2 {
+        color: #fff;
+        font-weight: 900;
+        font-size: 56px;
+    }
+    .shopify-why-col h5 {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+    .whyus-left {
+        width: 60px;
+        background: #B4C835;
+        min-width: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        border-radius: 10px 0 0 10px;
+    }
+    .whyusCol {
+        display: flex;
+        background: #fff;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+    .whus-content {
+        position: relative;
+        padding: 35px 25px 30px 25px;
+    }
+    img.countNumber {
+        position: absolute;
+        right: 20px;
+        top: -34px;
+    }
+    .whus-content h4 {
+        margin: 0 0 6px;
+    }
+    .whus-content p{
+        font-size: 18px;
+        margin: 0;
+        line-height: 1.55;
+    }
+    .gray-bg{
+        background: #F5F5F5;
+    }
+    .shopify-seo {
+        background: #f5f5f5;
+        padding: 30px;
+        border-radius: 13px;
+        margin-top: 24px;
+        position: relative;
+        overflow: hidden;
+    }
+    .s-numbers {
+        position: absolute;
+        padding: 43px 50px 10px 25px;
+        background: #B4C835;
+        border-radius: 50%;
+        right: -30px;
+        top: -40px;
+        font-size: 40px;
+        font-weight: 900;
+        color: #fff;
+    }
+    .services-content h3 {
+        font-size: 25px;
+        font-weight: 600;
+        padding-right: 60px;
+    }
+    .shopify-seo-sec .col-12, .shopify-services-sec .col-sm-6 {
+        display: flex;
+    }
+    .shopify-review-sec {
+        background-attachment: fixed;
+    }
+    .shopify-review-sec:before{
+        content: "";
+        background: #000;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: .7;
+    }
+    .shopify-review-sec .container {
+        position: relative;
+    }
+    .shopify-review-col h2, .get-content h2{
+        font-size: 80px;
+        color: #fff;
+        font-weight: 900;
+        line-height: 1.1;
+    }
+    .shopify-review-images {
+        text-align: center;
+    }
+    .shopify-review-col {
+        max-width: 650px;
+    }
+    .shopify-review-col p {
+        color: #fff;
+        font-size: 18px;
+    }
+    .shopify-review-images img {
+        border-radius: 10px;
+        margin: 15px 0;    
+    }
+    .shopify-review-col {
+        padding: 15px 0;
+    }
+    .review-items {
+        background: #f5f5f5;
+        border-radius: 10px;
+        padding: 25px;
+        height: auto;
+        box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.29);
+    }
+    .review-rating {
+        display: flex;
+        align-items: center;
+        font-size: 22px;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+    .review-rating svg:first-child {
+        margin-left: 5px;
+    }
+    .review-rating svg {
+        fill: #ffca0a;
+        width: 18px;
+        height: 18px;
+        margin-left: 2px;
+        position: relative;
+        top: -2px;
+    }
+    .review-items p {
+        font-size: 18px;
+        margin-bottom: 20px;
+        line-height: 1.55;
+        color: #222;
+    }
+    .verify-review svg {
+        fill: #B4C835;
+        height: 20px;
+        width: 20px;
+        margin-right: 5px;
+    }
+    .verify-review {
+        font-size: 19px;
+        color: #000;
+    }
+    .reviews-slider {
+        margin-top: 100px;
+        margin-bottom: -100px;
+    }
+    .reviews-slider .slick-track {
+        display: flex !important;
+        gap: 20px;
+        padding-bottom: 20px;
+    }
+
+    .reviews-slider button.slick-prev.slick-arrow, .reviews-slider button.slick-next.slick-arrow, 
+    .case-slider button.slick-prev.slick-arrow, .case-slider button.slick-next.slick-arrow {
+        left: -40px;
+        height: 40px;
+        width: 40px;
+        border-radius: 50%;
+        border: 1px solid #f5f5f5;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .reviews-slider button.slick-next.slick-arrow, 
+    .case-slider button.slick-next.slick-arrow{
+        right: -40px;
+        left: inherit;
+    }
+    .reviews-slider button.slick-prev.slick-arrow:before, 
+    .case-slider button.slick-prev.slick-arrow:before {
+        content: "";
+        border-left: 2px solid #fff;
+        border-bottom: 2px solid #fff;
+        position: absolute;
+        right: 20px;
+        width: 13px;
+        height: 13px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-33%, -50%) rotate(45deg);
+    }
+    .reviews-slider button.slick-next.slick-arrow:before, 
+    .case-slider button.slick-next.slick-arrow:before {
+        content: "";
+        border-left: 2px solid #fff;
+        border-bottom: 2px solid #fff;
+        position: absolute;
+        right: 20px;
+        width: 13px;
+        height: 13px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-55%, -50%) rotate(-135deg);
+    }
+    .case-slider button.slick-prev.slick-arrow:before, .case-slider button.slick-next.slick-arrow:before, 
+    .case-slider button.slick-prev.slick-arrow, .case-slider button.slick-next.slick-arrow {
+        border-color: #54595F;
+    }
+    .shopify-case-studies {
+        margin-top: 90px;
+    }
+    .case-slider {
+        padding: 0 10px;
+    }
+    .case-items {
+        display: flex !important;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .case-img {
+        width: 40%;
+    }
+    .caseContent {
+        width: 60%;
+        padding-left: 4%;
+    }
+    .caseContent h2 {
+        font-size: 36px;
+        font-weight: 500;
+        margin-bottom: 15px;
+    }
+    .shopify-case-studies .titleCol p {
+        max-width: 1000px;
+        margin: 0 auto 40px;
+    }
+    .case-stats {
+        display: flex;
+        background: #f5f5f5;
+        padding: 28px 10px;
+        border-radius: 15px;
+        text-align: center;
+        margin-top: 30px;
+    }
+    .stats-col h2 {
+        font-size: 40px;
+        font-weight: bold;
+        color: #B4C835;
+    }
+    .stats-col p {
+        font-size: 24px;
+        color: #54595F;
+        margin:0;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+    .stats-col:first-child{
+        border: none;
+    }
+    .stats-col {
+        padding: 10px 24px;
+        border-left: 1px solid rgb(84 89 95 / 21%);
+    }
+    .client-slider {
+        margin-top: 80px;
+        border: 1px solid #CACACA;
+        border-radius: 30px;
+        padding: 30px 10px;
+    }
+    .client-slider .slick-track {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .client-slider .slick-track img{
+        padding: 0 25px;
+    }
+    section.getStarted {
+        background: #151515;
+        margin-top: 30px;
+    }
+    .get-content {
+        padding: 50px 0;
+    }
+    .get-content h3 {
+        color: #b4c835;
+        font-size: 30px;
+        font-weight: normal;
+        font-style: italic;
+    }
+    .get-content p{
+        color: #fff;
+    }
+    .get-img {
+        margin-top: -55px;
+    }
+    .getStarted .col-md-5{
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+    .shopify-faq{
+        background: #fff;
+    }
+    .shopify-faq .accordionCol button.accordion-button, .shopify-faq .accordionCol .accordion-item:first-of-type .accordion-button {
+        padding: 15px 40px 15px 20px;
+        font-size: 20px;
+        color: #1f2124;
+        font-weight: 600;
+        background: #F5F5F5;
+        border-radius: 10px !important;
+    }
+    .shopify-faq .accordionCol button.accordion-button:hover, .shopify-faq .accordionCol .accordion-item:first-of-type .accordion-button:hover{
+        color: #B4C835;
+    }
+    .shopify-faq .accordionCol .accordion-body {
+        background: transparent;
+        padding: 20px;
+    }
+    .shopify-faq .accordionCol .accordion-button:not(.collapsed)::before, .accordionCol button.accordion-button.collapsed:before {
+        filter: brightness(0);
+    }
+    .shopify-faq .accordionCol .accordion-button:not(.collapsed){
+        color: #B4C835;
+    }
+
+    .shopify-banner-form {
+        max-width: 550px;
+        margin-left: auto;
+        background: #b4c835;
+        margin-bottom: 0;
+        border-radius: 20px;
+    }
+    .shopify-banner-form h2, .shopify-banner-form p{
+        color: #151515 !important;
+    }
+    .shopify-banner-form h2.lgTitle {
+        margin-bottom: 10px;
+    }
+    .formCol {
+        padding-bottom: 5px;
+    }
+    .shopify-partner-logo {
+        display: flex;
+        gap: 15px;
+        width: 100%;
+        margin-top: 25px;
+    }
+    .shopify-partner-logo img {
+        width: 100%;
+        max-height: 42px;
+        max-width: 205px;
+        object-fit: contain;
+    }
+
+
+
+    @media(max-width: 1400px){
+        .heroImg {
+            margin: 0vw -3.5vw 0vw -2vw;
+        }
+    }
+
+
+    @media(max-width: 767px){
+        .shopify-page {
+            font-size: 16px;
+        }
+        .heroContent h1 {
+            font-size: 45px;
+        }
+        h1.diff-font {
+            font-size: 24px;
+        }
+        .s-buttons {
+            margin-top: 30px;
+        }
+        .shopify-banner .row {
+            flex-direction: column-reverse;
+        }
+        .heroImg {
+            margin: 0 0 20px;
+        }
+        .common-btn.border-button {
+            margin-top: 4px;
+        }
+        .shopify-banner {
+            padding: 110px 0 40px;
+        }
+        .services-content p {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .shopify-why-col {
+            padding: 0;
+            max-width: 570px;
+            margin-left: auto;
+        }
+        .shopify-why-col h5 {
+            font-size: 20px;
+        }
+        .shopify-why-col h2 {
+            font-size: 28px;
+        }
+        .services-content h4, .whus-content h4 {
+            font-size: 21px;
+        }
+        .whus-content p {
+            font-size: 16px;
+            line-height: 1.45;
+        }
+        .whus-content {
+            padding: 20px 20px 25px 20px;
+        }
+        img.countNumber {
+            position: absolute;
+            right: 15px;
+            top: -35px;
+            height: 60px;
+        }
+        .whyusCol {
+            margin-top: 40px;
+        }
+        .s-numbers {
+            font-size: 30px;
+        }
+        .services-content h3 {
+            font-size: 20px;
+            padding-right: 50px;
+        }
+        .shopify-review-col h2, .get-content h2 {
+            font-size: 44px;
+            line-height: 1.2;
+        }
+        .shopify-review-col p {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .reviews-slider button.slick-prev.slick-arrow, .reviews-slider button.slick-next.slick-arrow{
+            bottom: -25px;
+            left: 30%;
+            background: #b4c835;
+            top: inherit;
+        }
+        .reviews-slider button.slick-next.slick-arrow{
+            right: 30%;
+            left: inherit;
+        }
+        .case-img {
+            width: 100%;
+        }
+        .caseContent {
+            width: 100%;
+            padding-left: 0;
+            padding-top: 20px;
+        }
+        .caseContent h2 {
+            font-size: 26px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .case-stats {
+            flex-direction: column;
+            padding: 23px 20px;
+        }
+        .stats-col {
+            border-left: none;
+            padding: 20px 25px;
+            border-top: 1px solid rgb(84 89 95 / 21%);
+        }
+        .case-slider button.slick-prev.slick-arrow, .case-slider button.slick-next.slick-arrow {
+            left: -6px;
+            top: 15%;
+        }
+        .case-slider button.slick-next.slick-arrow {
+            right: -6px;
+            left: inherit;
+        }
+        .reviews-slider {
+            margin-top: 40px;
+            margin-bottom: -100px;
+        }
+        .client-slider {
+            margin-top: 30px;
+            padding: 25px 10px;
+        }
+        .shopify-case-studies {
+            padding-bottom: 30px;
+        }
+        .get-content h3 {
+            font-size: 26px;
+        }
+        .heroContent .common-btn {
+            padding: 8px 25px;
+            font-size: 16px;
+        }
+        .shopify-faq .accordionCol button.accordion-button, .shopify-faq .accordionCol .accordion-item:first-of-type .accordion-button {
+            font-size: 18px;
+        }
+    }
+
+
+</style>
+
+
+<section class="shopify-banner" style="background-image: url(assets/images/hero.webp);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-5 col-12">
+                <div class="heroContent">
+                    <h1>Boost Your Online Sales</h1>
+                    <h1 class="diff-font">with Customized Shopify Development & SEO</h1>
+                    <p>Grow your sales by 400% and build a remarkable brand with the #1 Shopify SEO firm.</p>
+
+                    <div class="s-buttons">
+                        <a href="#formfooter" class="common-btn green">Free Audit Report</a>
+                        <a href="#formfooter" class="common-btn border-button">Book a Free Consultation</a>
+                    </div>
+
+                </div>
+                <!-- <div class="shopify-partner-logo">
+                    <img src="assets/images/Shopify-Partner.png">
+                    <img src="assets/images/Shopify-Plus.png">
+                </div> -->
+
+            </div>
+
+            <div class="col-md-7 col-12">
+
+
+                <div class="formSec shopify-banner-form">
+
+                        <h2 class="lgTitle text-white f_bold">Let's Get Started</h2>
+                        <p class="text-white">We are here to help you. Fill the form below and we will get you in touch with our experts soon.</p>
+                        <form class="needs-validation" action="form-data.php" method="post" novalidate id="getStarted">
+                            <div class="formCol">
+                                <input type="text" name="username"  placeholder="Your Name*" value="" class="form-control "  id="validationCustom01" required>
+                            </div>
+                            <div class="formCol">
+                                <input type="email" name="usernmail" id="validationCustom02" placeholder="Email Address*" value="" class="form-control" required>
+                            </div>
+                            <div class="formCol">
+                                <input type="text" name="phone"  placeholder="Phone (With Country & Area Code)" value="" class="form-control">
+                            </div>
+                            <div class="formCol">
+                                <textarea class="form-control" name="content" id="validationCustom03" placeholder="How we can help you?" value="" rows="4" required></textarea>
+                            </div>
+                            <?php
+                                      $min  = 1;
+                                      $max  = 10;
+                                     $num1 = rand( $min, $max );
+                                      $num2 = rand( $min, $max );
+                                     $sum  = $num1 + $num2;
+                                    ?>
+                                    <div class="row">
+                                                <!-- <div class="formCol col-6">
+                                                    <label for="quiz" class="col-form-label" style="color:#ffffff"> -->
+                                                                
+                                                    <!-- Please Add the Number  -->
+                                                    <?php// echo $num1 . '+' . $num2; ?>
+                                                 <!--        </label>
+                                                </div>
+                                                <div class="formCol col-6">
+                                                    <input type="text" class="form-control quiz-control" id="quiz" >
+                                                </div> -->
+
+                                                 <!-- div to show reCAPTCHA -->
+                                                <div class="formCol col-6">
+                                                    <?php
+                                                    // Check if captcha_error parameter is present in the URL
+                                                    if(isset($_GET['captcha_error']) && $_GET['captcha_error'] === 'true') {
+                                                        $captcha_error = "Please complete the CAPTCHA.";
+                                                    }
+                                                    ?>
+                                                    <div class="g-recaptcha" data-sitekey="6Lf41scpAAAAAIbGip72KdUVgM9-FfC_3xFYhznh" data-callback="captcha_filled" required></div>
+                                                    <span class="error" id="captcha-error" style="display:<?php echo isset($captcha_error) ? 'block' : 'none'; ?>"><?php echo isset($captcha_error) ? $captcha_error : ''; ?></span>
+
+                                                </div>
+                                        </div> 
+                            <div class="submitBtn">
+                                     <!-- <input type="submit" name="send" id="submit" class="btnStyle secondryBtn btn">  -->
+                                 <button data-res="<?php echo $sum; ?>"  type="submit" class="btnStyle secondryBtn btn" name="send">Submit</button> 
+                            </div>
+                        </form>
+                    </div>
+
+
+                <!-- <div class="heroImg">
+                    <img src="assets/images/hero.webp">
+                </div> -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="p-80 traffic-sec">
+    <div class="container">
+        <div class="titleCol">
+            <h2 class="common-heading  text-center">We Drive SEO Traffic & Sustainable Sales Growth For Your  <span class="clr-green">Shopify Store</span></h2>
+            <p>At RV Technologies, our commitment is to deliver top-tier services for your Shopify store. Partner with our renowned team to achieve eCommerce success through exceptional design and digital marketing services, driving your sales and revenue to new heights.</p>
+        </div>
+
+        <div class="growth-img">
+            <img src="assets/images/sale-growth.jpg">
+        </div>
+
+    </div>
+</section>
+
+<section class="p-80 shopify-services-sec gray-bg">
+    <div class="container">
+        <div class="titleCol text-center">
+            <h2 class="common-heading">Our <span class="clr-green">Shopify</span> Services</h2>
+            <p>We offer a wide array of services to cover every aspect of your Shopify store:</p>
+        </div>
+
+        
+
+        <div class="row">
+
+            <div class="col-sm-6 col-lg-4 text-center">
+                <div class="shopify-serv">
+                    <div class="shopify-serv-icon">
+                        <img src="assets/images/s-icon1.png">
+                    </div>
+                    <div class="services-content">
+                        <h4>Migration to Shopify</h4>
+                        <p>We are a trusted and experienced Shopify migration agency, committed to helping merchants smoothly transition or replatform from Magento, WooCommerce,
+                            <span class="xpnd-txt"> BigCommerce, and other platforms to Shopify or Shopify Plus.</span>
+                            <a href="javascript:;" class="clr-green expend-more">Read more..</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4 text-center">
+                <div class="shopify-serv">
+                    <div class="shopify-serv-icon">
+                        <img src="assets/images/s-icon2.png">
+                    </div>
+                    <div class="services-content">
+                        <h4>Shopify Store Setup</h4>
+                        <p>Get your store launched effortlessly with our expert setup and configuration services. We manage everything from theme customization and feature
+                            <span class="xpnd-txt">  integration to setting up product categories, payment gateways, and shipping options. Our goal is to ensure a smooth, efficient start so you can focus on growing your business.</span>
+                            <a href="javascript:;" class="clr-green expend-more">Read more..</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 text-center">
+                <div class="shopify-serv">
+                    <div class="shopify-serv-icon">
+                        <img src="assets/images/s-icon3.png">
+                    </div>
+                    <div class="services-content">
+                        <h4>Theme Design & Development</h4>
+                        <p>Make a lasting impression with a custom, eye-catching design tailored specifically to your brand. Our team creates unique Shopify themes that not only reflect your
+                            <span class="xpnd-txt"> brand’s identity but also enhance user experience and engagement. From concept to development, we ensure your store stands out with a design that captivates visitors and drives conversions.</span>
+                            <a href="javascript:;" class="clr-green expend-more">Read more..</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 text-center">
+                <div class="shopify-serv">
+                    <div class="shopify-serv-icon">
+                        <img src="assets/images/s-icon2.png">
+                    </div>
+                    <div class="services-content">
+                        <h4>Custom Shopify App Development</h4>
+                        <p>With the extensive experience of our experts, we provide a tailored Shopify app strategy to enhance your store's 
+                            <span class="xpnd-txt"> functionality. Our Shopify app design and  development services are ideal for addressing specific needs that aren't met by Shopify's existing app library. Through our sophisticated bespoke approach, we ensure your store gets the unique features it needs to thrive.</span>
+                            <a href="javascript:;" class="clr-green expend-more">Read more..</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 text-center">
+                <div class="shopify-serv">
+                    <div class="shopify-serv-icon">
+                        <img src="assets/images/s-icon5.png">
+                    </div>
+                    <div class="services-content">
+                        <h4>Upgrade to Shopify Plus</h4>
+                        <p>Elevate your business with Shopify Plus, the premier platform designed for high-growth and high-volume merchants. By upgrading, you gain access to advanced 
+                            <span class="xpnd-txt">  features, enhanced customization options, and dedicated support to help you scale effortlessly.</span>
+                            <a href="javascript:;" class="clr-green expend-more">Read more..</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 text-center">
+                <div class="shopify-serv">
+                    <div class="shopify-serv-icon">
+                        <img src="assets/images/s-icon6.png">
+                    </div>
+                    <div class="services-content">
+                        <h4>Maintenance & Support</h4>
+                        <p>Ensure your store operates flawlessly with our dependable maintenance and support services. We provide ongoing monitoring, timely updates, and prompt  
+                            <span class="xpnd-txt"> troubleshooting to keep your Shopify store running smoothly. Our team is here to address any issues that arise, implement necessary improvements, and ensure your site remains secure and efficient, allowing you to focus on growing your business.</span>
+                            <a href="javascript:;" class="clr-green expend-more">Read more..</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 text-center">
+                <div class="shopify-serv">
+                    <div class="shopify-serv-icon">
+                        <img src="assets/images/s-icon7.png">
+                    </div>
+                    <div class="services-content">
+                        <h4>Comprehensive SEO Services</h4>
+                        <p>Enhance your store’s online presence and attract more organic traffic with our targeted SEO strategies. We employ a range of techniques, including keyword
+                            <span class="xpnd-txt">optimization, on-page and off-page SEO, and content strategy, to boost your search engine rankings and drive qualified traffic to your site. Our goal is to improve your store’s visibility and ensure it stands out in search results.</span>
+                            <a href="javascript:;" class="clr-green expend-more">Read more..</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 text-center">
+                <div class="shopify-serv">
+                    <div class="shopify-serv-icon">
+                        <img src="assets/images/s-icon8.png">
+                    </div>
+                    <div class="services-content">
+                        <h4>Performance Optimization</h4>
+                        <p>Elevate your site’s speed and user experience with our performance optimization services. We focus on enhancing load times, streamlining 
+                            <span class="xpnd-txt"> navigation, and optimizing various elements of your site to ensure a smooth and engaging user experience. By improving your site’s performance, we help increase user satisfaction and conversion rates.</span>
+                            <a href="javascript:;" class="clr-green expend-more">Read more..</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 text-center">
+                <div class="shopify-serv">
+                    <div class="shopify-serv-icon">
+                        <img src="assets/images/s-icon9.png">
+                    </div>
+                    <div class="services-content">
+                        <h4>Content Strategy and Creation</h4>
+                        <p>Develop engaging and relevant content that connects with your audience and strengthens your SEO efforts. We create a comprehensive content strategy tailored
+                            <span class="xpnd-txt">to your brand’s voice and objectives, producing high-quality articles, blog posts, and other materials that captivate your audience and drive organic traffic. Our focus is on crafting content that not only engages readers but also supports your overall SEO goals, enhancing your store’s visibility and authority.</span>
+                            <a href="javascript:;" class="clr-green expend-more">Read more..</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 text-center">
+                <div class="shopify-serv">
+                    <div class="shopify-serv-icon">
+                        <img src="assets/images/s-icon10.png">
+                    </div>
+                    <div class="services-content">
+                        <h4>Pay-Per-Click (PPC)</h4>
+                        <p>Our PPC (Pay-Per-Click) advertising services are designed to drive immediate traffic to your site by placing your ads where they matter most. With PPC, you 
+                            <span class="xpnd-txt"> only pay when your ad is clicked, ensuring cost-effective marketing. We strategically position your ads on search engines, social media platforms, and relevant websites, targeting your ideal audience based on keywords, demographics, interests, and behavior.</span>
+                            <a href="javascript:;" class="clr-green expend-more">Read more..</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 text-center">
+                <div class="shopify-serv">
+                    <div class="shopify-serv-icon">
+                        <img src="assets/images/s-icon1.png">
+                    </div>
+                    <div class="services-content">
+                        <h4>Social Media Marketing</h4>
+                        <p>Our social media marketing services can greatly enhance your business by boosting brand awareness, engaging with your audience, and driving traffic to your
+                            <span class="xpnd-txt">website. We leverage platforms like Facebook, Instagram, Twitter, and LinkedIn to connect with your target audience, share compelling content, and effectively promote your products or services.</span>
+                            <a href="javascript:;" class="clr-green expend-more">Read more..</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 text-center">
+                <div class="shopify-serv">
+                    <div class="shopify-serv-icon">
+                        <img src="assets/images/s-icon12.png">
+                    </div>
+                    <div class="services-content">
+                        <h4>Conversion Rate Optimization(CRO)</h4>
+                        <p>Our website audit service provides you with actionable insights to elevate your online presence. We thoroughly assess 
+                            <span class="xpnd-txt">your store's cosmetic features, User Experience (UX), conversion rate optimization, general Search Engine Optimization (SEO), and speed performance. Our goal is to offer you tailored recommendations that refine your website for maximum impact and effectiveness.</span>
+                            <a href="javascript:;" class="clr-green expend-more">Read more..</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+    </div>
+</section>
+
+<section class="shopify-why-sec p-80" style="background-image: url(assets/images/why-bg.jpg);">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-12">
+                <div class="shopify-why-col">
+                    <h5 class="clr-green">Why Us</h5>
+                    <h2>Hire <span class="clr-green">Shopify Experts</span> for Development & <span class="clr-green">Shopify SEO</span></h2>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-12">
+                <div class="whyusCol">
+                    <div class="whyus-left">
+                        <img src="assets/images/16-year.png">
+                    </div>
+                    <div class="whus-content">
+                        <img src="assets/images/1.png" class="countNumber">
+                        <h4>Years’ of Experience</h4>
+                        <p>With years of experience, we leverage our platform knowledge to keep your site leading in the evolving ecommerce landscape.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-12">
+                <div class="whyusCol">
+                    <div class="whyus-left">
+                        <img src="assets/images/500-site.png">
+                    </div>
+                    <div class="whus-content">
+                        <img src="assets/images/2.png" class="countNumber">
+                        <h4>Ecommerce Websites Built</h4>
+                        <p>Working with a diverse range of clients and projects has empowered us to craft unique eCommerce solutions for any industry.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-12">
+                <div class="whyusCol">
+                    <div class="whyus-left">
+                        <img src="assets/images/increase.png">
+                    </div>
+                    <div class="whus-content">
+                        <img src="assets/images/3.png" class="countNumber">
+                        <h4>Average Sales Increase</h4>
+                        <p>Experience significant growth with our expert team’s customized solutions that will propel your site to the next level.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</section>
+
+<section class="p-80 shopify-seo-sec">
+    <div class="container">
+        <div class="titleCol text-center">
+            <h2 class="common-heading">Our <span class="clr-green">Shopify SEO</span> Process</h2>
+            <p>Boost your organic visibility in search results with our SEO expertise. Our Shopify SEO specialists cover all aspects of SEO, implementing strategies to drive maximum targeted traffic to your website.</p>
+        </div>
+
+        
+
+        <div class="row">
+
+            <div class="col-sm-6 col-12 ">
+                <div class="shopify-seo">
+                    <div class="s-numbers">01</div>
+                    <div class="services-content">
+                        <h3>Understanding Your Business</h3>
+                        <p>We start by understanding your business objectives and USPs, analyze your market positioning, and identify growth opportunities, addressing misconceptions to achieve your strategic goals.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-12 ">
+                <div class="shopify-seo">
+                    <div class="s-numbers">02</div>
+                    <div class="services-content">
+                        <h3>Keyword Research</h3>
+                        <p>Our Shopify SEO specialists identify high-converting keywords by balancing search volume and user intent, ensuring optimal ROI on your SEO investments.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-12 ">
+                <div class="shopify-seo">
+                    <div class="s-numbers">03</div>
+                    <div class="services-content">
+                        <h3>SEO Visibility Audit</h3>
+                        <p>Our SEO analysts conduct a thorough audit of your online presence, identifying growth opportunities and diagnosing factors hindering your search performance to enhance competitiveness.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-12 ">
+                <div class="shopify-seo">
+                    <div class="s-numbers">04</div>
+                    <div class="services-content">
+                        <h3>Shopify Website Optimisation</h3>
+                        <p>We leverage technical expertise to optimize your Shopify website, overcoming barriers to achieve first-page search rankings and boosting organic traffic and visibility.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-12 ">
+                <div class="shopify-seo">
+                    <div class="s-numbers">05</div>
+                    <div class="services-content">
+                        <h3>Content Development</h3>
+                        <p>Our content experts produce high-quality content that excels in search algorithms and engages potential customers, focusing on transactional and informational keywords.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-12 ">
+                <div class="shopify-seo">
+                    <div class="s-numbers">06</div>
+                    <div class="services-content">
+                        <h3>Copywriting</h3>
+                        <p>Our copywriters create engaging content that appeals to search algorithms and guides visitors through their customer journey, enhancing conversion rates.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-12 ">
+                <div class="shopify-seo">
+                    <div class="s-numbers">07</div>
+                    <div class="services-content">
+                        <h3>External Link Building & Content Distribution</h3>
+                        <p>Our team strategically acquires high-quality backlinks from reputable sources, enhancing your site’s authority and avoiding irrelevant links.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-12 ">
+                <div class="shopify-seo">
+                    <div class="s-numbers">08</div>
+                    <div class="services-content">
+                        <h3>Monthly Progress Reporting and Meetings</h3>
+                        <p>Our dedicated Account Manager provides monthly SEO reports, detailing activities and outcomes, with tailored explanations to justify your investment.</p>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+</section>
+
+<section class="shopify-review-sec p-80 pb-0" style="background-image: url(assets/images/review-bg.jpg);">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-lg-7 col-12">
+                <div class="shopify-review-col">
+                    <h2>Shopify<br> <span class="clr-green">SEO Agency</span></h2>
+                    <p>At RV Technologies, we believe in delivering nothing but the best for your Shopify store. We’re a leading digital marketing agency delivering Innovative Shopify SEO, Paid Ads, Social Media Marketing, content marketing, Shopify Design and development.</p>
+
+                    <p>From initial consultation to final implementation, we work closely with you to ensure your store not only looks great but also performs exceptionally well.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-5 col-12">
+                <div class="shopify-review-images">
+                    <div class="row align-items-end">
+                        <div class="col-md-6 col-12">
+                            <img src="assets/images/upwork.jpg">
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <img src="assets/images/clutch.jpg">
+                            <img src="assets/images/google.jpg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="reviews-slider">
+                    <div class="review-items">
+                        <div class="review-rating">
+                            5.0 <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                        </div>
+
+                        <p>“I was most impressed with their communication skills and willing- ness to provide clarity on all issues.”</p>
+                        <p>CEO, Equalizer Games Inc</p>
+
+                        <div class="verify-review">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="384pt" viewBox="0 0 384 384" width="384pt"><path d="m192 384c105.863281 0 192-86.128906 192-192 0-18.273438-2.550781-36.28125-7.601562-53.527344-2.488282-8.480468-11.34375-13.351562-19.847657-10.863281-8.488281 2.480469-13.34375 11.367187-10.863281 19.847656 4.183594 14.328125 6.3125 29.320313 6.3125 44.542969 0 88.222656-71.777344 160-160 160s-160-71.777344-160-160 71.777344-160 160-160c32.0625 0 62.910156 9.375 89.207031 27.105469 7.320313 4.941406 17.273438 3 22.207031-4.320313 4.9375-7.328125 3.011719-17.273437-4.316406-22.210937-31.601562-21.308594-68.632812-32.574219-107.097656-32.574219-105.863281 0-192 86.128906-192 192s86.136719 192 192 192zm0 0"></path><path d="m356.6875 36.6875-164.6875 164.679688-52.6875-52.679688c-6.25-6.246094-16.375-6.246094-22.625 0-6.246094 6.25-6.246094 16.375 0 22.625l64 64c3.128906 3.128906 7.214844 4.6875 11.3125 4.6875s8.183594-1.558594 11.3125-4.6875l176-176c6.246094-6.25 6.246094-16.375 0-22.625-6.25-6.246094-16.375-6.246094-22.625 0zm0 0"></path></svg> Verified Review
+                        </div>
+                    </div>
+                    <div class="review-items">
+                        <div class="review-rating">
+                            5.0 <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                        </div>
+
+                        <p>“They were able to address the issues on a daily basis in a quick manner despite the time difference.”</p>
+                        <p>Founder, Documentation Service</p>
+
+                        <div class="verify-review">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="384pt" viewBox="0 0 384 384" width="384pt"><path d="m192 384c105.863281 0 192-86.128906 192-192 0-18.273438-2.550781-36.28125-7.601562-53.527344-2.488282-8.480468-11.34375-13.351562-19.847657-10.863281-8.488281 2.480469-13.34375 11.367187-10.863281 19.847656 4.183594 14.328125 6.3125 29.320313 6.3125 44.542969 0 88.222656-71.777344 160-160 160s-160-71.777344-160-160 71.777344-160 160-160c32.0625 0 62.910156 9.375 89.207031 27.105469 7.320313 4.941406 17.273438 3 22.207031-4.320313 4.9375-7.328125 3.011719-17.273437-4.316406-22.210937-31.601562-21.308594-68.632812-32.574219-107.097656-32.574219-105.863281 0-192 86.128906-192 192s86.136719 192 192 192zm0 0"></path><path d="m356.6875 36.6875-164.6875 164.679688-52.6875-52.679688c-6.25-6.246094-16.375-6.246094-22.625 0-6.246094 6.25-6.246094 16.375 0 22.625l64 64c3.128906 3.128906 7.214844 4.6875 11.3125 4.6875s8.183594-1.558594 11.3125-4.6875l176-176c6.246094-6.25 6.246094-16.375 0-22.625-6.25-6.246094-16.375-6.246094-22.625 0zm0 0"></path></svg> Verified Review
+                        </div>
+                    </div>
+
+                    <div class="review-items">
+                        <div class="review-rating">
+                            5.0 <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                        </div>
+
+                        <p>“They are quick to respond to any queries and are always happy to help us with anything technical.”</p>
+                        <p>CEO, Job Search Platform</p>
+
+                        <div class="verify-review">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="384pt" viewBox="0 0 384 384" width="384pt"><path d="m192 384c105.863281 0 192-86.128906 192-192 0-18.273438-2.550781-36.28125-7.601562-53.527344-2.488282-8.480468-11.34375-13.351562-19.847657-10.863281-8.488281 2.480469-13.34375 11.367187-10.863281 19.847656 4.183594 14.328125 6.3125 29.320313 6.3125 44.542969 0 88.222656-71.777344 160-160 160s-160-71.777344-160-160 71.777344-160 160-160c32.0625 0 62.910156 9.375 89.207031 27.105469 7.320313 4.941406 17.273438 3 22.207031-4.320313 4.9375-7.328125 3.011719-17.273437-4.316406-22.210937-31.601562-21.308594-68.632812-32.574219-107.097656-32.574219-105.863281 0-192 86.128906-192 192s86.136719 192 192 192zm0 0"></path><path d="m356.6875 36.6875-164.6875 164.679688-52.6875-52.679688c-6.25-6.246094-16.375-6.246094-22.625 0-6.246094 6.25-6.246094 16.375 0 22.625l64 64c3.128906 3.128906 7.214844 4.6875 11.3125 4.6875s8.183594-1.558594 11.3125-4.6875l176-176c6.246094-6.25 6.246094-16.375 0-22.625-6.25-6.246094-16.375-6.246094-22.625 0zm0 0"></path></svg> Verified Review
+                        </div>
+                    </div>
+
+                    <div class="review-items">
+                        <div class="review-rating">
+                            5.0 <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                        </div>
+
+                        <p>“We’re impressed by their ability to listen and work with us on a result and budget.” Founder,”</p>
+                        <p>Boat Inspecting Service Provider</p>
+
+                        <div class="verify-review">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="384pt" viewBox="0 0 384 384" width="384pt"><path d="m192 384c105.863281 0 192-86.128906 192-192 0-18.273438-2.550781-36.28125-7.601562-53.527344-2.488282-8.480468-11.34375-13.351562-19.847657-10.863281-8.488281 2.480469-13.34375 11.367187-10.863281 19.847656 4.183594 14.328125 6.3125 29.320313 6.3125 44.542969 0 88.222656-71.777344 160-160 160s-160-71.777344-160-160 71.777344-160 160-160c32.0625 0 62.910156 9.375 89.207031 27.105469 7.320313 4.941406 17.273438 3 22.207031-4.320313 4.9375-7.328125 3.011719-17.273437-4.316406-22.210937-31.601562-21.308594-68.632812-32.574219-107.097656-32.574219-105.863281 0-192 86.128906-192 192s86.136719 192 192 192zm0 0"></path><path d="m356.6875 36.6875-164.6875 164.679688-52.6875-52.679688c-6.25-6.246094-16.375-6.246094-22.625 0-6.246094 6.25-6.246094 16.375 0 22.625l64 64c3.128906 3.128906 7.214844 4.6875 11.3125 4.6875s8.183594-1.558594 11.3125-4.6875l176-176c6.246094-6.25 6.246094-16.375 0-22.625-6.25-6.246094-16.375-6.246094-22.625 0zm0 0"></path></svg> Verified Review
+                        </div>
+                    </div>
+                    <div class="review-items">
+                        <div class="review-rating">
+                            5.0 <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                            <svg aria-hidden="true" class="e-font-icon-svg e-eicon-star" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M450 75L338 312 88 350C46 354 25 417 58 450L238 633 196 896C188 942 238 975 275 954L500 837 725 954C767 975 813 942 804 896L763 633 942 450C975 417 954 358 913 350L663 312 550 75C529 33 471 33 450 75Z"></path></svg>
+                        </div>
+
+                        <p>“They are quick to respond to any queries and are always happy to help us with anything technical.”</p>
+                        <p>CEO, Job Search Platform</p>
+
+                        <div class="verify-review">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="384pt" viewBox="0 0 384 384" width="384pt"><path d="m192 384c105.863281 0 192-86.128906 192-192 0-18.273438-2.550781-36.28125-7.601562-53.527344-2.488282-8.480468-11.34375-13.351562-19.847657-10.863281-8.488281 2.480469-13.34375 11.367187-10.863281 19.847656 4.183594 14.328125 6.3125 29.320313 6.3125 44.542969 0 88.222656-71.777344 160-160 160s-160-71.777344-160-160 71.777344-160 160-160c32.0625 0 62.910156 9.375 89.207031 27.105469 7.320313 4.941406 17.273438 3 22.207031-4.320313 4.9375-7.328125 3.011719-17.273437-4.316406-22.210937-31.601562-21.308594-68.632812-32.574219-107.097656-32.574219-105.863281 0-192 86.128906-192 192s86.136719 192 192 192zm0 0"></path><path d="m356.6875 36.6875-164.6875 164.679688-52.6875-52.679688c-6.25-6.246094-16.375-6.246094-22.625 0-6.246094 6.25-6.246094 16.375 0 22.625l64 64c3.128906 3.128906 7.214844 4.6875 11.3125 4.6875s8.183594-1.558594 11.3125-4.6875l176-176c6.246094-6.25 6.246094-16.375 0-22.625-6.25-6.246094-16.375-6.246094-22.625 0zm0 0"></path></svg> Verified Review
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</section>
+
+<section class="p-80 shopify-case-studies">
+    <div class="container">
+        <div class="titleCol text-center">
+            <h2 class="common-heading">View Our Work, Web Design & Marketing</h2>
+            <p>We use proven strategies, tailored design, & innovative technology to make beautiful and conversion optimised eCommerce experiences on Shopify & Shopify Plus.</p>
+        </div>
+
+        <div class="case-slider">
+
+            <div class="case-items">
+                <div class="case-img">
+                    <img src="assets/images/reason-image.jpg">
+                </div>
+
+                <div class="caseContent">
+                    <h2>Reason Clothing</h2>
+                    <p>Reason Clothing, a US-based brand from NYC, started in 2006. Seeking nationwide expansion, they needed a robust online store. After finding RV Technologies, they quickly hired us to develop an e-commerce platform to boost sales and enhance customer experience.</p>
+
+                    <div class="case-stats">
+                        <div class="stats-col">
+                            <h2>66.82%</h2>
+                            <p>Increase In New Users</p>
+                        </div>
+                        <div class="stats-col">
+                            <h2>16</h2>
+                            <p>New local keywords page 1</p>
+                        </div>
+                        <div class="stats-col">
+                            <h2>64%</h2>
+                            <p>Increase In Inquiries</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-items">
+                <div class="case-img">
+                    <img src="assets/images/statebicycle.jpg">
+                </div>
+
+                <div class="caseContent">
+                    <h2>State Bicycle </h2>
+                    <p>State Bicycle Co., based in the United States, is renowned for its high-quality fixed-gear, single-speed, city, and off-road bikes. They focus on rider-developed designs to ensure top-notch performance and offer a wide range of bicycles, parts, and accessories. The company also collaborates with popular brands and artists, offering unique, limited-edition products.</p>
+                    <div class="case-stats">
+                        <div class="stats-col">
+                            <h2>280%</h2>
+                            <p>Increase in Sale</p>
+                        </div>
+                        <div class="stats-col">
+                            <h2>12</h2>
+                            <p>New local keywords page 1</p>
+                        </div>
+                        <div class="stats-col">
+                            <h2>200%</h2>
+                            <p>Increase In Inquiries</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-items">
+                <div class="case-img">
+                    <img src="assets/images/mishkanyc.jpg">
+                </div>
+
+                <div class="caseContent">
+                    <h2>Mishka NYC </h2>
+                    <p>Mishka NYC is a streetwear brand based in New York City, known for its bold and eclectic designs. They offer a wide range of apparel, including graphic t-shirts, hoodies, hats, and accessories, often featuring distinctive, edgy artwork. Mishka NYC has cultivated a strong following by blending underground culture with contemporary fashion, making it a staple in the streetwear community.</p>
+                    <div class="case-stats">
+                        <div class="stats-col">
+                            <h2>160%</h2>
+                            <p>Increase in Sale</p>
+                        </div>
+                        <div class="stats-col">
+                            <h2>7</h2>
+                            <p>New local keywords page 1</p>
+                        </div>
+                        <div class="stats-col">
+                            <h2>400%</h2>
+                            <p>Increase In Inquiries</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-items">
+                <div class="case-img">
+                    <img src="assets/images/dungud.jpg">
+                </div>
+
+                <div class="caseContent">
+                    <h2>Dungüd, Australia</h2>
+                    <p>Dungüd is an Australian-based brand specializing in premium hair care products. Their offerings include shampoos, conditioners, hairsprays, and shine serums, all formulated to enhance hair’s volume, texture, and shine. With a focus on quality and effectiveness, Dungüd provides solutions tailored to various hair types, helping customers achieve salon-quality results at home.</p>
+                    <div class="case-stats">
+                        <div class="stats-col">
+                            <h2>280%</h2>
+                            <p>Increase in Sale</p>
+                        </div>
+                        <div class="stats-col">
+                            <h2>18</h2>
+                            <p>New local keywords page 1</p>
+                        </div>
+                        <div class="stats-col">
+                            <h2>90%</h2>
+                            <p>Increase In Inquiries</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-items">
+                <div class="case-img">
+                    <img src="assets/images/space.jpg">
+                </div>
+
+                <div class="caseContent">
+                    <h2>Space Salon Furniture</h2>
+                    <p>Space Salon Furniture is an Australian-based company that specializes in high-quality salon furniture and equipment. They offer a wide range of products, including styling chairs, shampoo units, reception desks, and more, catering to the needs of modern salons. The brand is known for its stylish designs, functionality, and durability, providing salon owners with both aesthetic appeal and practical solutions.</p>
+                    <div class="case-stats">
+                        <div class="stats-col">
+                            <h2>200%</h2>
+                            <p>Increase in Sale</p>
+                        </div>
+                        <div class="stats-col">
+                            <h2>22</h2>
+                            <p>New local keywords page 1</p>
+                        </div>
+                        <div class="stats-col">
+                            <h2>400%</h2>
+                            <p>Increase In Inquiries</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+
+
+        <div class="client-slider">
+            <img src="assets/images/client1.png">
+            <img src="assets/images/client2.png">
+            <img src="assets/images/client3.png">
+            <img src="assets/images/client4.png">
+            <img src="assets/images/client5.png">
+            <img src="assets/images/client6.png">
+        </div>
+
+
+    </div>
+</section>
+
+<section class="getStarted">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-7 col-12">
+                <div class="get-content">
+                    <h3>Ready for better Shopify website designs & SEO?</h3>
+                    <h2>Let’s Get <span class="clr-green">Started!</span></h2>
+                    <p>Maximise conversions and captivate your customers with expert Shopify web design. Stand out, build brand loyalty, and watch your ROI skyrocket..</p>
+                    <div class="s-buttons">
+                        <a href="#formfooter" class="common-btn green">Book a Free Consultation</a>
+                        <a href="#formfooter" class="common-btn border-button">Get Free Audit Report</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5 col-12">
+                <div class="get-img">
+                    <img src="assets/images/get-started-img.png">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="faqSection sectionSpace shopify-faq">
+        <div class="container">
+            <div class="titleCol  text-center">
+                <h2>FAQS</h2>
+                <p>We offer a wide array of services to cover every aspect of your Shopify store:</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-12">
+                    <div class="accordionCol">
+                        <div class="accordion" id="accordionExample">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                        How long does it take to build a Shopify store?
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        The timeframe for building a Shopify store varies significantly based on the level of customization required. For a straightforward setup involving a theme and basic product listings, our experts can complete the project in as little as 2-3 weeks. However, if you have an existing eCommerce store that needs a comprehensive migration to Shopify, including a custom design overhaul and backend automation, the process could extend to 3-4 months. 
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        Will my Shopify site be mobile-friendly?
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        Definitely. Mobile responsiveness is a fundamental aspect of our Shopify builds, especially with the increasing number of people shopping on smartphones. We prioritize creating websites that look and function excellently across all devices, ensuring a seamless shopping experience for your customers, whether they are on a phone, tablet, or desktop.  
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        How do you report on your results?
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        We utilize a project management tool like Basecamp to keep you updated and send detailed weekly progress reports. Additionally, we typically schedule one client call per week to review progress and discuss any recommendations. Our commitment to transparency ensures you are always informed about where your investment is being spent.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingFour">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                        How do digital marketing agencies measure success for Shopify stores?
+                                    </button>
+                                </h2>
+                                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <p>Digital marketing agencies assess success for Shopify stores through various metrics and key performance indicators (KPIs) aligned with business goals. Key metrics include:</p>
+
+                                        <ul>
+                                            <li><strong>Website Traffic</strong>: Tracking the number of visitors to your Shopify store.</li>
+                                            <li><strong>Conversion Rates</strong>: Measuring the percentage of visitors who make a purchase.</li>
+                                            <li><strong>Click-Through Rates (CTR)</strong>: Evaluating the effectiveness of ads and email campaigns.</li>
+                                            <li><strong>Return on Investment (ROI)</strong>: Calculating the profitability of marketing efforts.</li>
+                                            <li><strong>Social Media Engagement Rates</strong>: Assessing interactions on social platforms.</li>
+                                        </ul>
+
+                                        Agencies use tools such as Google Analytics, social media insights, and Shopify’s own analytics to monitor these metrics. They also review campaign performance, such as PPC ads and email marketing, to gauge effectiveness. Regular reporting provides transparency and ensures that clients are informed about progress. The ultimate goal is to achieve objectives like increasing brand awareness, generating leads, driving sales, or improving customer engagement.  
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading5">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">
+                                        Why should I hire a digital marketing agency for my Shopify store?
+                                    </button>
+                                </h2>
+                                <div id="collapse5" class="accordion-collapse collapse" aria-labelledby="heading5" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        Hiring a digital marketing agency for your Shopify store provides access to specialized expertise and advanced tools that can significantly enhance your online marketing efforts. Agencies stay updated with the latest trends and technologies, ensuring that your strategies are both current and effective. They offer a holistic approach, integrating tactics such as SEO, PPC, content marketing, and social media into a unified strategy. This comprehensive approach helps target your audience more effectively, boost brand awareness, and drive sales. Agencies also provide detailed analytics and reporting, enabling you to track campaign performance and make data-driven decisions. By outsourcing your digital marketing, you can focus on running your business while experts manage your online presence, leading to improved results and a higher return on investment.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading6">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6" aria-expanded="false" aria-controls="collapse6">
+                                        What services do digital marketing agencies offer for Shopify stores?
+                                    </button>
+                                </h2>
+                                <div id="collapse6" class="accordion-collapse collapse" aria-labelledby="heading6" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <p>Digital marketing agencies offer a range of services to enhance your Shopify store’s online presence:</p>
+                                        <ul>
+                                            <li><strong>Search Engine Optimization (SEO)</strong>: Improves your store’s visibility on search engines to attract organic traffic.</li>
+                                            <li><strong>Pay-Per-Click (PPC) Advertising</strong>: Drives targeted traffic to your store through strategic paid ads.</li>
+                                            <li><strong>Social Media Marketing</strong>: Enhances brand awareness and engagement across platforms like Facebook, Instagram, and LinkedIn.</li>
+                                            <li><strong>Content Marketing</strong>: Creates and distributes valuable content to attract and retain customers.</li>
+                                            <li><strong>Email Marketing</strong>: Nurtures leads and engages customers with targeted email campaigns.</li>
+                                            <li><strong>Web Design and Development</strong>: Ensures your Shopify store is user-friendly and optimized for conversions.</li>
+                                            <li><strong>Analytics</strong>: Tracks and measures performance to inform data-driven decisions.</li>                               
+                                        </ul>
+                                        Each service is tailored to meet the specific needs of your Shopify store and is designed to work together to achieve your overall marketing objectives.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-12">
+
+                    <div class="accordionCol">
+                        <div class="accordion" id="accordionExample">
+                        
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading7">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse7" aria-expanded="false" aria-controls="collapse7">
+                                        How do digital marketing agencies improve the online presence of Shopify stores?
+                                    </button>
+                                </h2>
+                                <div id="collapse7" class="accordion-collapse collapse" aria-labelledby="heading7" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <p>Digital marketing agencies enhance the online presence of Shopify stores through various strategies:</p>
+                                        <ul>
+                                            <li><strong>SEO</strong>: Optimizes your Shopify store to rank higher in search engine results for relevant keywords.</li>
+                                            <li><strong>Targeted Content Creation</strong>: Engages visitors with valuable content that encourages them to explore further and stay longer on your site.</li>
+                                            <li><strong>Social Media Marketing</strong>: Builds a community around your brand and drives traffic through platforms like Facebook, LinkedIn, and Instagram.</li>
+                                            <li><strong>PPC Campaigns</strong>: Targets specific demographics and keywords to attract high-intent visitors quickly.</li>
+                                            <li><strong>Email Marketing</strong>: Nurtures leads and guides them through the buying process with personalized content.</li>
+                                        </ul>
+                                        By integrating these strategies, agencies create a cohesive online presence that attracts visitors and encourages them to take actions such as making a purchase or subscribing to a newsletter.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading8">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse8" aria-expanded="false" aria-controls="collapse8">
+                                        What are the benefits of SEO for Shopify stores?
+                                    </button>
+                                </h2>
+                                <div id="collapse8" class="accordion-collapse collapse" aria-labelledby="heading8" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <p>SEO (Search Engine Optimization) offers several benefits for Shopify stores:</p>
+                                        <ul>
+                                            <li><strong>Increased Visibility</strong>: Enhances your store’s visibility on search engines, driving organic traffic from users searching for products you offer.</li>
+                                            <li><strong>Higher Brand Awareness and Credibility</strong>: Stores that rank on the first page of search results are perceived as more trustworthy.</li>
+                                            <li><strong>Cost-Effective and Sustainable</strong>: Provides a high return on investment by generating cost-effective, long-term traffic.</li>
+                                            <li><strong>Improved User Experience</strong>: Enhances website speed, mobile-friendliness, and navigation, leading to higher engagement and conversion rates.</li>
+                                            <li><strong>Higher Rankings for Relevant Searches</strong>: Through keyword research, on-page optimization, and quality backlinks, SEO helps your store rank higher for relevant searches, boosting sales</li>
+                                        </ul>
+                                        Overall, SEO is crucial for achieving lasting growth and success in digital marketing.
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading9">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse9" aria-expanded="false" aria-controls="collapse9">
+                                        How does PPC advertising work for Shopify stores?
+                                    </button>
+                                </h2>
+                                <div id="collapse9" class="accordion-collapse collapse" aria-labelledby="heading9" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <p>PPC (Pay-Per-Click) advertising is an online marketing model where advertisers pay each time their ad is clicked. For Shopify stores, PPC ads can appear on search engines, social media platforms, and websites, targeting users based on keywords, demographics, interests, and behavior.</p>
+                                        <p>Advertisers bid on specific keywords relevant to their products. When users search for these keywords, the ad may appear in search results. The ad’s position is determined by bid amount and quality score, which includes relevance and click-through rate.</p>
+                                        PPC campaigns offer immediate visibility and can quickly drive targeted traffic to your Shopify store. Advertisers can set budgets, control costs, and use detailed analytics to track performance and optimize for better ROI. Effective PPC management boosts brand exposure, attracts potential customers, and helps achieve marketing goals.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading10">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse10" aria-expanded="false" aria-controls="collapse10">
+                                        How long does it take to see results from digital marketing for Shopify stores?
+                                    </button>
+                                </h2>
+                                <div id="collapse10" class="accordion-collapse collapse" aria-labelledby="heading10" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <p>The timeline for seeing results from digital marketing varies by strategy:</p>
+                                        <ul>
+                                            <li><strong>SEO (Search Engine Optimization)</strong>: Typically takes several months to show significant results due to its focus on organic growth and search engine ranking improvements. Ongoing efforts like content creation and backlink building are essential.</li>
+                                            <li><strong>PPC (Pay-Per-Click) Advertising and Social Media Campaigns</strong>: Can yield quicker results, often within a few weeks, due to paid promotions that rapidly boost visibility and drive targeted traffic.</li>
+                                        </ul>
+                                        Both SEO and PPC require continuous optimization and monitoring to maintain and enhance performance. While some results may be seen quickly, substantial and sustainable growth usually involves a longer, strategic approach with ongoing testing and data-driven adjustments.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading11">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse11" aria-expanded="false" aria-controls="collapse11">
+                                        How can digital marketing improve lead generation for Shopify stores?
+                                    </button>
+                                </h2>
+                                <div id="collapse11" class="accordion-collapse collapse" aria-labelledby="heading11" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <p>Digital marketing enhances lead generation for Shopify stores through various strategies:</p>
+                                        <ul>
+                                            <li><strong>SEO</strong>: Optimizes your store to rank higher in search results, driving organic traffic.</li>
+                                            <li><strong>Targeted Content Creation</strong>: Produces content that addresses your audience’s needs, encouraging visitors to provide their contact information for valuable resources like ebooks or webinars.</li>
+                                            <li><strong>PPC Advertising</strong>: Targets specific demographics and interests to attract high-intent visitors quickly.</li>
+                                            <li><strong>Social Media Marketing</strong>: Engages potential leads on platforms like Facebook, LinkedIn, and Instagram.</li>
+                                            <li><strong>Email Marketing</strong>: Nurtures leads with personalized content, guiding them through the buying process.</li>
+                                        </ul>
+                                        By integrating these strategies, digital marketing effectively attracts, engages, and converts potential customers into leads, driving growth for your Shopify store.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading12">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse12" aria-expanded="false" aria-controls="collapse12">
+                                        What trends are shaping the future of digital marketing for Shopify stores?
+                                    </button>
+                                </h2>
+                                <div id="collapse12" class="accordion-collapse collapse" aria-labelledby="heading12" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <p>Key trends shaping the future of digital marketing for Shopify stores include:</p>
+                                        <ul>
+                                            <li><strong>Artificial Intelligence (AI) and Machine Learning</strong>: Revolutionize data analysis, content personalization, and task automation for more effective campaigns.</li>
+                                            <li><strong>Voice Search Optimization</strong>: Important as voice-activated devices become more common, requiring content to be optimized for voice search.</li>
+                                            <li><strong>Video Content</strong>: Platforms like YouTube, TikTok, and Instagram offer opportunities for engaging video marketing.</li>
+                                            <li><strong>Data Privacy and Personalized Marketing</strong>: Emphasize privacy and tailored experiences as consumers seek more control over their data.</li>
+                                            <li><strong>Augmented Reality (AR) and Virtual Reality (VR)</strong>: Create immersive marketing experiences that enhance customer engagement.</li>
+                                        </ul>
+                                        Staying ahead of these trends helps Shopify stores remain competitive and adapt strategies to evolving consumer expectations and technological advancements.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<?php
+
+include "footer.php";
+
+?>
+
+<script type="text/javascript">
+    $('.reviews-slider').not('.slick-initialized').slick({
+        autoplay: true,
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        arrows: true,
+        dots: false,
+        pauseOnFocus: false,
+        pauseOnHover: false,
+        responsive: [{
+                breakpoint: 800,
+                settings: {
+                    slidesToShow: 3,
+
+                }
+            },
+            {
+                breakpoint: 576,
+                settings: {
+                    slidesToShow: 1,
+                }
+            }
+        ]
+    });
+    $('.case-slider').not('.slick-initialized').slick({
+        autoplay: true,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: true,
+        dots: false,
+        pauseOnFocus: false,
+        pauseOnHover: false,
+    });
+
+    $('.client-slider').not('.slick-initialized').slick({
+        autoplay: true,
+        slidesToShow: 6,
+        slidesToScroll: 1,
+        arrows: false,
+        dots: false,
+        pauseOnFocus: false,
+        pauseOnHover: false,
+        responsive: [{
+                breakpoint: 1024,
+                settings: {
+                    slidesToShow: 5,
+
+                }
+            },
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 4,
+                }
+            },
+            {
+                breakpoint: 576,
+                settings: {
+                    slidesToShow: 2,
+                }
+            }
+        ]
+    });
+
+</script>

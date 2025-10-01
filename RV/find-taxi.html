@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <?php include "head-tag.php"; ?>
+    <link rel="canonical" href="https://rvtechnologies.com/find-taxi.html" />
+   <title>Find Taxi</title>
+   <?php include "header-script.php"; ?>
+</head>
+<body>
+   <?php
+   $host = $_SERVER['REQUEST_URI'];
+$slug = "/find-taxi";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/find-taxi.html',TRUE,301);
+}
+$host = $_SERVER['REQUEST_URI'];
+$slug = "/find-taxi.html/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/find-taxi.html',TRUE,301);
+}
+$slug = "/find-taxi/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/find-taxi.html',TRUE,301);
+}
+   include "header-menu.php";
+   include "wp-load.php";
+   ?>
+
+ <main id="main" class="site-main" role="main">
+<section class="case-controller h-auto w-100">
+    <section class="hero-sec hero-inner case-rounded case-common" style="background-image:url(assets/images/taxi-banner.webp);">
+        <div class="container h-100">
+            <div class="hero-sec-content h-100">
+                <div class="w-100 h-auto pt-5">
+                    <div class="d-flex">
+                        <div class="order-sm-last right text-right pt-5">
+                            <div class="position-relative h-100">
+                                <img src="assets/images/taxi-mob.webp" alt="">
+                            </div>
+                        </div>
+                        <div class="left">
+                            <h1>A <span class="clr-red">Taxi-Rental App</span> to Find Cabs Across Taiwan</h1>
+                            <h2>Industry - On-Demand Service</h2>
+                            <h2><span>Tech Stack </span> <img src="assets/images/taxi-tech.webp" alt=""></h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a class="hero-go-to" href="#GoTo">
+            <img src="assets/images/go-to.webp" alt="">
+        </a>
+    </section>
+    <section id="GoTo" class="p-100 journey-sec bg-white">
+        <div class="heading-outer pb-5">
+            <div class="container pt-5">
+                <div class="text-center">
+                    <h2 class="common-heading">Overview</h2>
+                </div>
+                <div class="row">
+                    <div class="col-xl-11">
+                        <p>Taiwan is one of the most densely populated countries in the world. The streets are always
+                            jam-packed with people and finding taxis is always a strenuous task, especially if someone
+                            is looking for a cab during the rush hours. Our client, a daily commuter himself, understood
+                            this challenge and embarked on a journey to turn it into a new business opportunity. </p>
+                        <p>His idea was to develop a mobile app that would allow any user in Taiwan to locate nearby
+                            cabs, get an estimated fare, and instantly book a cab to the desired destination. To turn
+                            his brainchild into a working mobile application, started looking for developers who had the
+                            skills and expertise to build two separate native applications for Android and iOS. </p>
+                        <p>The research led him to RV Technologies’ profile and our diverse portfolio encouraged him to
+                            put his faith in our development team. After a detailed to-and-forth with their team in
+                            Taiwan, we devised a full-fledged development strategy and began building native solutions
+                            for both Android and iOS. </p>
+                    </div>
+                </div>
+            </div>
+            <img class="w-100" src="assets/images/taxi-screens.webp" alt="">
+            <div class="container pt-xl-4 mt-4">
+                <div class="row">
+                    <div class="col-xl-11">
+                        <h3>Challenges</h3>
+                        <p>Unexpected challenges are an inevitable part of any project. At RV Technologies, however, we
+                            believe in evaluating these challenges right in the beginning to keep the development cycle
+                            running without any unnecessary interruptions. </p>
+                        <p>With FindTaxi, the biggest challenge was to simultaneously work on two different projects
+                            (for both the platforms) and establish synchronized communication between both teams to
+                            ensure timely delivery. To overcome this hurdle, both the teams evaluated a common ground,
+                            designed the blueprint for User Interface (UI), and finalized the features that catered to
+                            the specified user requirements.</p>
+                        <p>Once the teams were ready with their development plans, they chose the right tech stack for
+                            both the platforms and moved towards the development phase.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="fishing-features p-80">
+        <img class="fishing-right laser" src="assets/images/taxi-sol.webp" alt="" style="max-width: 50%;">
+        <div class="container">
+            <div class="heading-outer pb-5">
+                <div class="text-center">
+                    <h2 class="common-heading">Solution</h2>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-md-7 pr-xl-4">
+
+                        <p class="semi">Optimizing Real-Time Geo-Location Synchronization to Avoid Geo-Tracking Delays
+                        </p>
+                        <p>One of the primary objectives for FindTaxi - TaxiFinder was to develop a mobile solution that
+                            would automatically fetch the most accurate user location within seconds. Speed was a
+                            prerequisite for FindTaxi - Taxi Finder otherwise the company would have lost its potential
+                            customers to other Taiwan-based taxi service providers. </p>
+                        <p>Our team integrated a dedicated geolocation API with appropriate APIs to ensure that the
+                            users can find nearby taxis without encountering any unexpected lags. This resulted in
+                            better user retention and allowed FindTaxi to build a strong customer base in the longer
+                            run. </p>
+                        <p>Some of the basic features of FindTaxi included:</p>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li>Locate Nearby Taxis </li>
+                <li>Personalized Search Results </li>
+                <li>Real-Time Route Optimization </li>
+                <li>In-App Payment Support </li>
+
+            </ul>
+        </div>
+    </section>
+    <section class="p-80 fishing-dec">
+        <div class="container">
+            <h2 class="text-center mt-0 pb-4">The Passenger App</h2>
+            <div class="row">
+                <div class="col-sm-6">
+                    <h2><span>1</span> Profile Management</h2>
+                    <p>We started by building a navigable dashboard for the passenger’s app to help users keep a track
+                        of their daily rides and find new cabs easily. While setting up their profile, users have the
+                        liberty to create an account from scratch to fetch their personal details from Facebook or
+                        Gmail. The social media integration made the entire sign-up process more convenient, allowing
+                        customers to get to the real features right away.</p>
+                </div>
+                <div class="col-sm-6">
+                    <h2><span>2</span> Schedule Rides</h2>
+                    <p>The rush-hour traffic in cities like Taoyuan and Taichung is way more overwhelming than one can
+                        imagine. In order to beat the traffic and stay punctual, users also have the ability to schedule
+                        their rides before their planned departure. As soon as a passenger schedules a cab, the app
+                        automatically finds a driver and shares the details with him via a push notification.</p>
+                </div>
+                <div class="col-sm-6">
+                    <h2><span>3</span> Phone Verification</h2>
+                    <p>Phone verification is another integral feature of an on-demand service like FindTaxi - TaxiFinder
+                        as it prevents people from setting up fake user accounts. Moreover, if the passengers’ phone
+                        numbers are verified, the drivers would be able to contact them immediately and start the ride
+                        without any delays. </p>
+                </div>
+                <div class="col-sm-6">
+                    <h2><span>4</span> Personalized Search Results</h2>
+                    <p>Personalized Results is probably the USP of FindTaxi - Finder that made it a better on-demand
+                        taxi service platform than other available options in Taiwan. Through the “Drivers” tab, the
+                        passengers could simply set their preferences by applying dedicated filters to get the most
+                        suitable cabs in the search results.</p>
+                </div>
+                <div class="col-sm-6">
+                    <h2><span>5</span> Group Rides</h2>
+                    <p>For vacations or longer distances, the passengers can also book group rides and save money that
+                        they would have otherwise spent on multiple rental cars. While booking group rides, one can also
+                        “guide requirement” in the search filters to find a cab service along with a designated tour
+                        guide. </p>
+                </div>
+                <div class="col-sm-6">
+                    <h2><span>5</span> Payment Support</h2>
+                    <p>Our developers also integrated a dedicated payment gateway API so that passengers can choose from
+                        a variety of payment modes and pay for the ride using their preferred method. Apart from online
+                        payments, the passengers could also choose “offline payment” to pay their fare once the ride
+                        completes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="p-80 fishing-dec grigora-dec">
+        <div class="container">
+            <h2 class="text-center mt-0 pb-4">The Driver’s App</h2>
+            <div class="row">
+                <div class="col-sm-6">
+                    <h2><span>1</span> Route Optimization</h2>
+                    <p>We integrated Google Maps API (Android) and Apple’s MapKit API (iOS) to make route calculation
+                        more accurate for drivers. As soon as a driver accepts a ride alert, the app automatically
+                        prompts him to the map with the shortest possible navigation to reach the passenger’s location
+                        on time. </p>
+                </div>
+                <div class="col-sm-6">
+                    <h2><span>2</span> Availability Status</h2>
+                    <p>With a simple tap on their screen, the drivers can clock in and start getting customer requests
+                        right away. Once they are happy with their daily earnings, the drivers can simply turn off their
+                        availability status and go offline. </p>
+                </div>
+                <div class="col-sm-6">
+                    <h2><span>3</span> Daily Payouts</h2>
+                    <p>At the end of the day, the app will automatically calculate the driver’s accumulated earnings and
+                        add them to the wallet. From the wallet, the driver can directly transfer the amount to a bank
+                        account within a few seconds. </p>
+                </div>
+                <div class="col-sm-6">
+                    <h2><span>4</span> Destination Filter </h2>
+                    <p>Like the passenger app, the drivers can also add their specific preferences to avoid certain
+                        locations using the destination filter. By applying the filter, drivers will only receive
+                        requests from customers who are heading in a particular direction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="case-result-sec p-100">
+        <div class="container">
+
+            <div class="row align-items-center">
+                <div class="col-md-6 col-xl-5">
+                    <h2>Results</h2>
+                    <p class="semi">A Taxi Locator That Acquired 500,000+ Downloads on the App Store</p>
+                    <p>RV Technologies executed a time-tested development approach and managed to achieve fast
+                        time-to-market to help the client launch their app before the specified deadline. With its
+                        unique set of features and an easy-to-navigate user interface, FindTaxi - Taxi Finder acquired 1
+                        Million+ accumulated downloads on both Google Play Store and the App Store. </p>
+                    <ul class="check-list">
+                        <li>
+                            <p> 1 Million+ Combined Downloads </p>
+                        </li>
+                        <li>
+                            <p> 4.9 User Rating on Google Play Store </p>
+                        </li>
+                        <li>
+                            <p> 4.8 User Rating on Apple’s App Store </p>
+                        </li>
+
+                    </ul>
+                    <p>Even today, FindTaxi remains one of the most popular on-demand taxi service platforms in Taiwan
+                        by constantly helping thousands of daily commuters find cabs in no time. </p>
+                </div>
+                <div class="col-md-6 col-xl-7 mt-4 mt-xl-0">
+                    <div class="case-result-img">
+                        <img src="assets/images/taxi-result.webp" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+  </main>
+<?php
+include "footer.php";
+
+?>

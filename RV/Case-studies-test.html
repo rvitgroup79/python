@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <?php include "head-tag.php"; ?>
+    <link rel="canonical" href="https://rvtechnologies.com/case-studies.html" />
+    <meta name="description" content="Have an insignt into our success stories to understand how RV Technologies has build high-performance digitial solutions for a global clientele.">
+    <meta name="title" content="Case Studies | RV Technologies">
+   <title>Case Studies | RV Technologies</title>
+   <?php include "header-script.php"; ?>
+</head>
+<body class="header-clean">
+   <?php
+   $host = $_SERVER['REQUEST_URI'];
+$slug = "/case-studies";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/case-studies.html',TRUE,301);
+}
+$host = $_SERVER['REQUEST_URI'];
+$slug = "/case-studies.html/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/case-studies.html',TRUE,301);
+}
+$slug = "/case-studies/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/case-studies.html',TRUE,301);
+}
+   include "header-menu.php";
+   include "wp-load.php";
+   ?>
+
+ <main id="main" class="site-main" role="main">
+<section class="inner-banner-head p-100 pb-0">
+    <div class="container">
+        <div class="heading-outer text-center pb-0 pb-xl-3">
+            <h1 class="common-heading">
+                We create <span class="clr-red">success stories</span> <br class="d-none d-sm-inline-block">
+                for global brands, startups.
+            </h1>
+            <p>See our work. We walk the talk. </p>
+        </div>
+    </div>
+</section>
+<section class="filter-section">
+    <div class="container">
+        <div class="filters">
+            <div class="service-inner">
+                <select id="service-filter">
+                    <option value="">Service</option>
+                    <option value="Mobile App Development">Mobile App Development</option>
+                    <option value="Website Development">Website Development</option>
+                    <option value="Digital Marketing">Digital Marketing</option>
+                    <option value="Ecommerce Development">Ecommerce Development</option>
+                    <option value="Game Development">Game Development</option>
+                    <option value="AI/ML">AI/ML</option>
+                </select>
+            </div>
+            <div class="service-inner">
+                <select id="industry-filter">
+                    <option value="">Industry</option>
+                    <option value="eCommerce">eCommerce</option>
+                    <option value="Business services">Business services</option>
+                    <option value="Information technology">Information technology</option>
+                    <option value="Healthcare & Fitness">Healthcare & Fitness</option>
+                    <option value="Financial services">Financial services</option>
+                    <option value="Advertising & marketing">Advertising & marketing</option>
+                    <option value="Education">Education</option>
+                    <option value="Real estate">Real estate</option>
+                    <option value="Other industries">Other industries</option>
+                </select>
+            </div>
+            <div class="service-inner">
+                <select id="language-filter">
+                    <option value="">Programming Language</option>
+                    <option value="PHP">PHP</option>
+                    <option value="Python">Python</option>
+                    <option value="Ruby on Rails">Ruby on Rails</option>
+                    <option value="Swift">Swift</option>
+                    <option value="Kotlin">Kotlin</option>
+                    <option value="Flutter">Flutter</option>
+                    <option value="React Native">React Native</option>
+                    <option value="Angular">Angular</option>
+                    <option value="React Js">React Js</option>
+                    <option value="Node Js">Node Js</option>
+                </select>
+            </div>
+            <div class="service-inner">
+                <select id="framewrok-filter">
+                    <option value="">Frameworks & CMS</option>
+                    <option value="PHP">Wordpress</option>
+                    <option value="Python">Shopify</option>
+                    <option value="Ruby on Rails">WooCommerce</option>
+                    <option value="Swift">Squarespace</option>
+                    <option value="Kotlin">Thinkific</option>
+                    <option value="Flutter">Wix</option>
+                    <option value="React Native">Bigcommerce</option>
+                    <option value="Angular">Webflow</option>
+                    <option value="React Js">Bubble.io</option>
+                    <option value="Node Js">Laravel</option>
+                    <option value="Node Js">CodeIgniter </option>
+                    <option value="Node Js">CakePHP</option>
+                    <option value="Node Js">Django</option>
+                    <option value="Node Js">FastAPI</option>
+                    <option value="Node Js">Angular JS</option>
+                    <option value="Node Js">React JS</option>
+                    <option value="Node Js">Node JS</option>
+                    <option value="Node Js">Ruby on Rail</option>
+                </select>
+            </div>
+            <div class="service-inner">
+                <select id="platform-filter">
+                    <option value="">No Code Platform</option>
+                    <option value="Webflow">Webflow</option>
+                    <option value="Bubble">Bubble</option>
+                    <option value="FlutterFlow">FlutterFlow</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="cases-tab p-100 pt-0">
+    <div class="container">
+        <div class="row" id="cases-container">
+            <!-- Example of a case box with data-service attribute -->
+            <div class="col-sm-6 col-md-7 case-box" data-service="Mobile App Development">
+                <a href="https://rvtechnologies.com/laser-run.html" class="d-block">
+                    <i class="sprite second sprite-cs15"></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Laser Run (UIPM)</h5>
+                        <span>Sports Game</span>
+                        <p>A Multiplayer sports game that allows players to virtually participate in Pentathlons. With advanced features like scoreboard and social-media invites, players can compete with their Facebook friends.</p>
+                    </div>
+                </a>
+            </div>
+             <div class="col-sm-6 col-md-5">
+                <a href="https://rvtechnologies.com/nrgedge.html" class="case-box d-block">
+                    <i class="sprite sprite-cs7"></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/c7.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>NrgEdge </h5>
+                        <span>Recruitment, Job portal</span>
+                        <p>Online Job Platform for Energy Sector designed to Help Energy Experts find Relevant Jobs
+                            (Based on their
+                            Skills) in the Industry.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-12">
+                <a href="https://rvtechnologies.com/quarter-backs.html" class="case-box d-block">
+                    <i class="sprite second sprite-cs13"></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/quarter-thumb.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Quarterback Equalizer</h5>
+                        <span>Mobile Gaming, Single-Player Game</span>
+                        <p>An engaging football game that offers addictive gameplay and helps quarterbacks improve their
+                            skills in an
+                            interactive environment. With dedicated in-game guides and experts’ tips, quarterbacks can
+                            acquire new
+                            skills while enjoying action-packed gameplay at the same time.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-6">
+                <a href="https://rvtechnologies.com/uvi-app.html" class="case-box d-block">
+                    <i class="sprite sprite-cs1"></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/c1.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>UVII</h5>
+                        <span>Education-Based</span>
+                        <p>Cross-platform Ed-Tech App with high engagement that allows students to learn in an
+                            interactive environment
+                            and stay up-to-date with the latest course material.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-6">
+                <a href="https://rvtechnologies.com/grigora-food.html" class="case-box d-block">
+                    <i class="sprite sprite-cs2"></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/c2.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Grigora </h5>
+                        <span>Food Food Delivery</span>
+                        <p>Food Delivery App to satisfy your hunger. A full-scale food aggregator app designed to help
+                            customers order
+                            food from nearby restaurants.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-12">
+                <a href="https://rvtechnologies.com/use2connect.html" class="case-box d-block">
+                    <i class="sprite sprite-cs10"></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/c10.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Use2Connect </h5>
+                        <span>On-Demand Services</span>
+                        <p>A cross-platform jobs marketplace designed to help aspiring candidates connect with employers and sign up for relevant jobs that best suit their skillsets. </p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-7">
+                <a href="https://rvtechnologies.com/time-rnr.html" class="case-box d-block">
+                    <i class="sprite sprite-cs3"></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/c3.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>TimeRnR </h5>
+                        <span>Rental Services, Online Marketplacey</span>
+                        <p>A feature-rich cross-platform app that makes renting easier for users who are planning to move to a different city/country. TimeRnR is a full-fledged marketplace where users can rent apartments, furniture, daily equipment, etc.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-5">
+                <a href="https://rvtechnologies.com/lokahi-fishing.html" class="case-box d-block">
+                    <i class="sprite sprite-cs4"></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/c4.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Lokahi Fishing </h5>
+                        <span>News / Information and Utility</span>
+                        <p>Fishing App for Hawaiian Fishing Community that allows avid fishermen to keep track of their
+                            catches and find
+                            new fishing spots more conveniently.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-12">
+                <a href="https://rvtechnologies.com/imagin-fire.html" class="case-box d-block">
+                    <i> <img src="https://rvweb.nyc3.digitaloceanspaces.com/wp-content/uploads/2021/11/15124843/imagin-work-logo.png" alt=""></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/imagin-work-bg.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Imagin Fires</h5>
+                        <span>Bio-Fireplace Retailer</span>
+                        <p>Building a fully-functional Magento-based e-commerce store for a bio-fireplace seller to
+                            educate people about
+                            the benefits of bioethanol fireplaces and turn leads into potential sales, all thanks to
+                            easy navigation and
+                            a quick checkout process.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-6">
+                <a href="https://rvtechnologies.com/reason-clothing.html" class="case-box d-block">
+                    <i> <img src="https://rvweb.nyc3.digitaloceanspaces.com/wp-content/uploads/2021/11/15124741/reason-work-logo.png" alt=""></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/reason-work-bg.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Reason Clothing</h5>
+                        <span>Clothing Retailer</span>
+                        <p>Using Shopify to set up an online shop for a New York-based clothing retailer.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-6">
+                <a href="https://rvtechnologies.com/artenouvaforma.html" class="case-box d-block">
+                    <i class="sprite second sprite-cs16"></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/artnova-thumb.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Arte Nuova Forma </h5>
+                        <span>Furnishing accessories and gift items</span>
+                        <p>Developed a multi-linguistic e-commerce store with an easy-to-navigate user interface to
+                            provide customers
+                            with an immersive shopping experience.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-12">
+                <a href="https://rvtechnologies.com/empire-startup.html" class="case-box d-block">
+                    <i> <img src="https://rvtechnologies.com/assets/images/cs20-logo.webp" alt=""></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/c20.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Empire Startups</h5>
+                        <span>A community of Fintech entrepreneurs</span>
+                        <p>Building a custom CMS platform to bring the fintech community together with an online portal where users could organize events and share valuable insights about the fintech industry.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-7">
+                <a href="https://rvtechnologies.com/developing-a-service-based-wordpress-website-brendon-gunn-media-group.html" class="case-box d-block">
+                    <i class="sprite second sprite-cs17"></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/c17.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>BGMG (Brendon Gunn Media Group) </h5>
+                        <span>IT services</span>
+                        <p>A WordPress solution designed to offer a digital agency offer its services to the target customers through a fully-functional online portal and drive traffic from both desktop & mobile. </p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-5">
+                <a href="https://rvtechnologies.com/white-horse.html" class="case-box d-block">
+                    <i class="sprite second sprite-cs12"></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/white-horse-thumb.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>White Horse Notary Public </h5>
+                        <span>UK-based notary service</span>
+                        <p>A Custom SEO Campaign that Drove 4,000+ Unique Monthly Visitors for White Horse Notary Public
+                        </p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-6">
+                <a href="https://rvtechnologies.com/mill-board.html" class="case-box d-block">
+                    <i class="sprite second sprite-cs14"></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/millboard-thumb.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Concept Materials</h5>
+                        <span>Concept Materials dealer</span>
+                        <p>A PPC Campaign that brought 10X Better Conversions for an Australian Millboard Dealer</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-6">
+                <a href="https://rvtechnologies.com/find-taxi.html" class="case-box d-block">
+                    <i><img src="https://rvtechnologies.com/assets/images/taxi-logo.webp" alt=""></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/taxi-img.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>FindTaxi</h5>
+                        <span>On-Demand Taxi Services</span>
+                        <p>An on-demand taxi service app to help people find different types of cabs on the crowded streets of Taiwan.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-12">
+                <a href="https://rvtechnologies.com/apiu-artisan-food-delivery.html" class="case-box d-block">
+                    <i><img src="https://rvtechnologies.com/assets/images/artn-logo.webp" alt=""></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/artisanal-work-bg.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Artisanal Food Delivery</h5>
+                        <span>Food Delivery</span>
+                        <p>A custom food delivery app for artisanal food enthusiasts that allows users to find nearby artisanal restaurants, choose from a variety of flavors, and get personalized artisanal cuisines delivered to their doorstep. Apart from instant delivery, users can also schedule meals for the week in advance.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-7">
+                <a href="https://rvtechnologies.com/full-range-camping.html" class="case-box d-block">
+                    <i><img src="https://rvtechnologies.com/assets/images/full-range-logo.webp" alt=""></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/full-range-work-bg.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Full Range Camping </h5>
+                        <span>Outdoor Camping</span>
+                        <p>Full Range Camping is an all-in-one camping solution tailored to help hikers find multiple camping spots in Australia right on their smartphones.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-5">
+                <a href="https://rvtechnologies.com/wim-hof.html" class="case-box d-block">
+                    <i><img src="https://rvtechnologies.com/assets/images/wimhof-logo.webp" alt=""></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/wimhof-thumb.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Wim Hof Method </h5>
+                        <span>Meditation & Wellness</span>
+                        <p>A Meditation App to Help Users Master the "Wim Hof" method.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-6">
+                <a href="https://rvtechnologies.com/want-wire.html" class="case-box d-block">
+                    <i><img src="https://rvtechnologies.com/assets/images/wantwire-logo.webp" alt=""></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/wantwire-thumb.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Want Wire</h5>
+                        <span>Social Media</span>
+                        <p>Developing a unique social media platform for Shopifyinesses to receive regular feedback from their customers.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-md-6">
+                <a href="https://rvtechnologies.com/lady-match-maker.html" class="case-box d-block">
+                    <i><img src="https://rvtechnologies.com/assets/images/lady-matchmaker-logo.webp" alt=""></i>
+                    <div class="case-box-thumb">
+                        <img src="https://rvtechnologies.com/assets/images/lady-matchmaker-thumb.webp" alt="">
+                    </div>
+                    <div class="case-box-content">
+                        <h5>Lady Matchmaker</h5>
+                        <span>Online Dating</span>
+                        <p>Building a cross-platform online dating platform that combines digital dating with matchmaking, resulting in better authenticity.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- <section class="portfolio-filter gray-bg p-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="filters filter-button-group">
+                    <ul>
+                        <li class="active"><a href="javascript:void(0);" data-filter="*">All</a></li>
+                        <li><a href="javascript:void(0);" data-filter="wordpress">WordPress</a></li>
+                        <li><a href="javascript:void(0);" data-filter="Shopify">Shopify</a></li>
+                        <li><a href="javascript:void(0);" data-filter="Thinkific">Thinkific</a></li>
+                    </ul>
+                </div>
+                <div id="container" class="isotope">
+                    <div class="grid-item" data-filter="wordpress">
+                        <a class="popupimg" href="#">
+                            <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp">
+                        </a>
+
+                    </div>
+                    <div class="grid-item" data-filter="Thinkific">
+                        <a class="popupimg" href="#">
+                            <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp">
+                        </a>
+                    </div>
+                    <div class="grid-item" data-filter="wordpress">
+                        <a class="popupimg" href="#">
+                            <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp">
+                        </a>
+                    </div>
+                    <div class="grid-item" data-filter="Thinkific">
+                        <a class="popupimg" href="#">
+                            <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp">
+                        </a>
+                    </div>
+                    <div class="grid-item" data-filter="wordpress">
+                        <a class="popupimg" href="#">
+                            <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp">
+                        </a>
+                    </div>
+                    <div class="grid-item" data-filter="Shopify">
+                        <a class="popupimg" href="#">
+                            <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp">
+                        </a>
+                    </div>
+                    <div class="grid-item" data-filter="Shopify">
+                        <a class="popupimg" href="#">
+                            <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp">
+                        </a>
+                    </div>
+                    <div class="grid-item" data-filter="Thinkific">
+                        <a class="popupimg" href="#">
+                            <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp">
+                        </a>
+                    </div>
+                    <div class="grid-item" data-filter="Shopify">
+                        <a class="popupimg" href="#">
+                            <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp">
+                        </a>
+                    </div>
+                    <div class="grid-item" data-filter="Thinkific">
+                        <a class="popupimg" href="#">
+                            <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp">
+                        </a>
+                    </div>
+                    <div class="grid-item" data-filter="Thinkific">
+                        <a class="popupimg" href="#">
+                            <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp">
+                        </a>
+                    </div>
+                    <div class="grid-item" data-filter="wordpress">
+                        <a class="popupimg" href="#">
+                            <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp">
+                        </a>
+                    </div>
+                    <div class="grid-item" data-filter="Thinkific">
+                        <a class="popupimg" href="#">
+                            <img src="https://rvtechnologies.com/assets/images/laser-run-thumb.webp">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section> -->
+    
+
+
+<style type="text/css">
+    .grid-item {
+    display: inline-block;
+/*    height: 259px;*/
+    overflow: hidden;
+    text-align: center;
+    width: 33.33%;
+}
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    filter: url(filters.svg#grayscale);
+    filter: gray;
+    -webkit-filter: grayscale(1);
+    transition: 0.9s;
+/*    position: absolute;
+    left: 0;
+    object-fit: cover;*/
+}
+.grid-item a.popupimg {
+    padding: 5px;
+    display: inline-block;
+}
+.grid-item img:hover{
+    filter: none;
+}
+.filters {
+    width: 100%;
+    text-align: center;     
+    padding-bottom: 35px;
+    padding-top:20px;
+    
+}
+.filters li { 
+    display: inline-block;
+}
+.filters li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 32px;
+    cursor: pointer;
+    background: #111835;
+    border-radius: 3px;
+    font-size: 16px;
+    font-weight: 500;
+}
+.filters li.active a, .filters li a:hover {
+    color: #fff;
+    background: #fd4f4e;
+}
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.gray-bg {
+    background: #f5f5f5;
+}
+
+/*----------*/
+
+.filters .service-inner, .filters .service-inner select {
+    width: 200px;
+    font-size: 15px;
+    font-weight: 400 !important;
+}
+
+/*---------*/
+
+</style>
+
+
+<script>
+// document.addEventListener('DOMContentLoaded', function() {
+//     const filterSelect = document.getElementById('service-filter');
+//     const casesContainer = document.getElementById('cases-container');
+//     const caseBoxes = casesContainer.querySelectorAll('.case-box');
+
+//     filterSelect.addEventListener('change', function() {
+//         const selectedService = this.value;
+
+//         caseBoxes.forEach(box => {
+//             const service = box.getAttribute('data-service');
+//             if (selectedService === '' || service === selectedService) {
+//                 box.style.display = 'block'; // Show the box
+//             } else {
+//                 box.style.display = 'none'; // Hide the box
+//             }
+//         });
+//     });
+// });
+ document.addEventListener('DOMContentLoaded', function() {
+    const serviceFilter = document.getElementById('service-filter');
+    const industryFilter = document.getElementById('industry-filter');
+    const languageFilter = document.getElementById('language-filter');
+    const platformFilter = document.getElementById('platform-filter');
+    const casesContainer = document.getElementById('cases-container');
+    const caseBoxes = casesContainer.querySelectorAll('.case-box');
+
+    function filterCases() {
+        const serviceValue = serviceFilter.value.toLowerCase();
+        const industryValue = industryFilter.value.toLowerCase();
+        const languageValue = languageFilter.value.toLowerCase();
+        const platformValue = platformFilter.value.toLowerCase();
+
+        caseBoxes.forEach(box => {
+            const service = box.getAttribute('data-service').toLowerCase();
+            const industry = box.getAttribute('data-industry').toLowerCase();
+            const language = box.getAttribute('data-language').toLowerCase();
+            const platform = box.getAttribute('data-platform').toLowerCase();
+
+            if ((serviceValue === '' || service.includes(serviceValue)) &&
+                (industryValue === '' || industry.includes(industryValue)) &&
+                (languageValue === '' || language.includes(languageValue)) &&
+                (platformValue === '' || platform.includes(platformValue))) {
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+            }
+        });
+    }
+
+    serviceFilter.addEventListener('change', filterCases);
+    industryFilter.addEventListener('change', filterCases);
+    languageFilter.addEventListener('change', filterCases);
+    platformFilter.addEventListener('change', filterCases);
+});
+   
+</script>
+
+</main>
+<?php
+
+include "footer.php";
+
+?>

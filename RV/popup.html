@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<?php include "head-tag.php"; ?>
+    <link rel="canonical" href="https://rvtechnologies.com/social-media-app-development-company.html/" />
+	
+	<!-- <meta name="description" content="As the best E-commerce app development company, RV Technologies offers businesses cutting-edge e-commerce solutions to help them better serve their customers.">
+	 <meta name="title" content="Healthcare App Development Company - RV Technologies"> -->
+	<title>Social Media App Development Company - RV Technologies</title>
+	<?php include "header-script.php"; ?>
+</head>
+<body>
+	<?php
+
+	$host = $_SERVER['REQUEST_URI'];
+$slug = "/social-media-app-development-company";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/social-media-app-development-company.html');
+}
+$host = $_SERVER['REQUEST_URI'];
+$slug = "/social-media-app-development-company.html/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/social-media-app-development-company.html');
+}
+$slug = "/social-media-app-development-company/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/social-media-app-development-company.html');
+}
+	include "header-menu.php";
+	?>
+
+
+
+
+<div class="hire_popup_modal">
+    <div class="hire_popup" id="hire_popup">
+        <div class="popup_hire_inner">
+            <div class="hire_popup_top">
+                <div class="popup_header">
+                    <span class="popupclose"><img src="https://rvtechnologies.com/assets/images/close_icon.svg" width="20px" height="19px"></span>
+                </div>
+                
+                <h2>Hire</h2>
+                <h4>Backend Development Experts</h4>
+
+                <form>
+                    <input class="form-control" type="email" name="" placeholder="Email Address">
+                    <input class="form-control" type="tel" name="" placeholder="Phone Number">
+                    <input class="btn btn-primary primaryBtn btnStyle" type="submit" name="" value="Schedule Interview Now!">
+
+                </form>
+                <p>Guaranteed reply within 12 hrs <span>|</span> No credit card required</p>
+            </div>
+
+            <div class="ourreview">
+                <img src="assets/images/popup_cluch.png">
+                <img src="assets/images/popup_goodfirm.png">
+                <img src="assets/images/popup_itfirm.png">
+                <img src="assets/images/popup_upwork.png">
+            </div>
+        </div>
+
+    </div>  
+</div>
+
+
+
+
+
+<?php
+	include "footer.php";
+?>

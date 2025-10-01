@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <?php include "head-tag.php"; ?>
+    <link rel="canonical" href="https://rvtechnologies.com/uvi-app.html" />
+   <title>UVI App</title>
+   <?php include "header-script.php"; ?>
+</head>
+<body>
+   <?php
+   $host = $_SERVER['REQUEST_URI'];
+$slug = "/uvi-app";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/uvi-app.html',TRUE,301);
+}
+$host = $_SERVER['REQUEST_URI'];
+$slug = "/uvi-app.html/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/uvi-app.html',TRUE,301);
+}
+$slug = "/uvi-app/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/uvi-app.html',TRUE,301);
+}
+   include "header-menu.php";
+   include "wp-load.php";
+   ?>
+
+ <main id="main" class="site-main" role="main">
+<section class="case-controller h-auto w-100">
+<section class="hero-sec hero-inner case-rounded case-common" style="background-image:url(assets/images/uvi-app-bg.webp);">
+        <div class="container h-100">
+            <div class="hero-sec-content h-100">
+                <div class="w-100 h-auto pt-5">
+                    <div class="row">
+                        <div class="col-md-4 order-sm-last right text-right pt-5">
+                            <div class="position-relative h-100">
+                                <img src="assets/images/uvi-app.webp" alt="">
+                            </div>
+                        </div>
+                        <div class="col-md-8 left pr-xl-0 pt-4">
+                            <h1 class="art">A Mobile-First <span class="clr-red">Ed-Tech Platform</span> For Students and Teachers</h1>
+                            <h2>Industry : Ed-Tech</h2> 
+                            <h2><span>Tech Stack</span> <img src="assets/images/uvi-tech.webp" alt=""></h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a class="hero-go-to" href="#GoTo">
+            <img src="assets/images/go-to.webp" alt="">
+        </a>
+    </section>
+    <section id="GoTo" class="p-100 journey-sec bg-white">
+        <div class="heading-outer pb-5">
+            <div class="container pt-5">
+                <div class="text-center">
+                    <h2 class="common-heading">Overview</h2>
+                </div>
+                <div class="row">
+                    <div class="col-xl-11">
+                        <p>Due to the COVID pandemic, the popularity of remote learning platforms has significantly
+                            increased in the past one and a half years. In fact, remote education is getting so popular
+                            that the projected e-learning market is expected to surpass the 243 billion U.S. dollars
+                            benchmark by 2022. However, despite this incredible growth, there are still many loopholes
+                            in remote learning that make it less engaging for the students.
+                        </p>
+                        <p>
+                            Kimberly Gray, the CEO and the mastermind behind UVII Education App knew this problem very
+                            well and wanted to overcome it by building an engaging remote learning platform for Android
+                            and iOS that would make it easier for instructors to keep the students engaged.
+                        </p>
+                        <p>
+                            She approached RV Technologies with her idea and after a detailed conversation - decided to
+                            recruit our development team to bring her brainchild to reality. </p>
+                        <p>
+                            <span class="d-block">Overview</span>
+                            As per Gray, the basic approach to make mobile learning more engaging was to build a
+                            collaborative platform where students and instructors could interact with each other. To do
+                            this, she wanted to integrate ACM (Action Command Messaging), a patented technology, that
+                            would allow students to respond to instructor’s questions and vice versa.
+                        </p>
+                        <p>
+                        Since this would eliminate the one-sided conversation architecture (that many e-learning platforms follow), UVII would enhance the overall learning process for students and they’d be able to learn new concepts more easily.
+                        </p>
+                        <p>
+                            In addition to this, Gray had also decided to design the user interface in such a way that
+                            it replicates the “feed” section of social media apps like Facebook and Instagram. This way
+                            students won’t have to get used to a completely new (and complex) interface, which would
+                            encourage them to use the UVII education app more frequently.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <img class="w-100" src="assets/images/uvi-screens.webp" alt="">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-11">
+                        <div class="text-center mt-4">
+                            <h2 class="common-heading">Challenges</h2>
+                        </div>
+                        <p>One of the biggest challenges with the UVII education app was to keep the user interface as
+                            simple as possible. Why? Because it was being designed for a wide range of students,
+                            starting from 1st grade to graduates studying in schools and colleges.
+                        </p>
+                        <p>
+                            Due to this extensive audience pool, it was crucial to keep the user-friendliness of UVII
+                            top-notch so that learners, irrespective of their age, could easily access all the features
+                            and interact with their respective instructors more easily.
+                        </p>
+                        <p>
+                            In addition to this, it was also crucial to offer separate features to instructors and
+                            students to ensure that only authorized users have access to the dedicated functions of the
+                            app.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="fishing-features p-80">
+        <img style="max-width:52%" class="fishing-right" src="assets/images/uvi-cell.webp" alt="">
+        <div class="container">
+            <div class="heading-outer pb-5">
+                <div class="text-center">
+                    <h2 class="common-heading border-white">Solution</h2>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-md-7 pr-xl-4">
+                        <p><span>How Our Developers Overcame All the Challenges and Built a Successful Mobile Learning
+                                Platform - UVII
+                            </span></p>
+                        <p>Since Kimberly Gray wanted to design UVII for both Android and iOS, we decided to use
+                            React Native as the development framework for the app. For the backend, we chose Node.js
+                            due to its ability to produce real-time dynamic content. With Node.js supporting the
+                            backend, end-users would be able to refresh their feed and receive up-to-date posts in no
+                            time. </p>
+                        <p><span class="d-block">Furthermore, we integrated multiple features to provide the desired
+                                functionality to UVII. These features include: </span></p>
+                    </div>
+                </div>
+            </div>
+            <ul>
+                <li>Access Codes </li>
+                <li>Feed </li>
+                <li>Push Notifications </li>
+                <li>Action Command Messaging (ACM) </li>
+                <li>Fully-Functional Dashboard </li>
+                <li>Micro Assessments and Surveys </li>
+            </ul>
+        </div>
+    </section>
+    <section class="p-80 fishing-dec">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h2><span>1</span> Access Codes</h2>
+                    <p>Access Code is an exclusive feature of UVII that separates it from other mobile learning apps in
+                        the market. Basically, instructors and admins could generate dedicated access codes through
+                        their portals and invite students to join the desired courses. Instructors could send
+                        invitations via email.</p>
+                    <p>As soon as the student clicks the access code, he/she'll automatically gain access to the
+                        specific course. </p>
+                    <p>Each course in the institution can be assigned with a different access code so that the “feed” on
+                        the students’ portal doesn’t get crowded with unnecessary posts. Once the students sign in using
+                        the access code, they’ll be able to see posts and questions (posted by respective instructors)
+                        on their feed. </p>
+                </div>
+                <div class="col-sm-6">
+                    <h2><span>2</span> Feed</h2>
+                    <p>The app basically mimics the user interface of social media platforms such as Instagram and
+                        Facebook. As soon as any student/instructor posts a question (or regular post), it would be
+                        displayed on the feed of all users who are connected via the same access code. With UVII, the
+                        instructors (or admins) could publish text posts, pictures, and video tutorials to engage the
+                        students. To improve the overall interaction, our developers also integrated a dedicated
+                        “Comment” section on each post. </p>
+                    <p>This way students could comment on the instructor’s post in the form of text, audio, or videos.
+                        However, on their own feed, students could only post queries in text format. To add a new post,
+                        the student or instructor only has to tap the “+” button at the bottom of the home feed. </p>
+                </div>
+                <div class="col-sm-6">
+                    <h2><span>3</span> Push Notifications</h2>
+                    <p>Having worked on different types of mobile apps, we knew the importance of push notifications and
+                        how they could make an application more interactive. Our development team utilized the “Push
+                        Notification Token” in React Native and configured it to automatically send notifications to the
+                        end devices as soon as someone published a new post on the app.</p>
+                    <p>This would allow students and instructors to never skip any important updates. Alternatively, if
+                        any student accidentally missed any important notification, he/she could also access it via the
+                        “Notification Panel” that we placed at the top-right corner of the app.</p>
+                </div>
+                <div class="col-sm-6">
+                    <h2><span>4</span> Action Command Messaging (ACM)</h2>
+                    <p>As we mentioned earlier, Action Command Messaging (ACM) is the major USP of UVII that gives it a
+                        competitive edge among other e-learning platforms. With Action Command Messaging, students would
+                        receive instant prompts (when someone adds a new post). </p>
+                    <p>Through this prompt, the student could leave a comment on the post or even respond to it through
+                        videos or audio files. We integrated React Native’s “Flash Message” module to build a custom ACM
+                        pop-up for UVII.</p>
+                </div>
+                <div class="col-sm-6">
+                    <h2><span>5</span> Fully-Functional Dashboard</h2>
+                    <p>To allow instructors and students access the respective features, we integrated a fully
+                        functional dashboard into UVII. By clicking the “Dashboard” icon at the bottom of the screen,
+                        the users would get a detailed analysis of their accounts such as their posts, contacts, courses
+                        (they’ve signed up for), and Surveys.</p>
+                    <p>The instructors could also add new courses to their profiles and create dedicated access codes to
+                        invite students. Since the dashboard needed to have too many elements, we created multiple tabs
+                        so that the end-users could easily navigate between all the features.</p>
+                </div>
+                <div class="col-sm-6">
+                    <h2><span>6</span> Micro Assessments and Surveys</h2>
+                    <p>Another feature that makes UVII more interactive than other mobile learning apps is surveys and
+                        student feedback. Instructors could use their Dashboard to create surveys and receive real-time
+                        feedback from the students.</p>
+                    <p>We integrated two different mechanisms to create new surveys. The instructors could either choose
+                        one of the built-in survey templates or create a custom survey from scratch to get detailed
+                        feedback from the students. According to the students’ responses, the instructors could then
+                        improve their course styles or add new elements in their courses. </p>
+                </div>
+            </div>
+        </div>
+    </section> 
+    <section class="case-result-sec p-100">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 col-xl-4">
+                    <h2>Results</h2>
+                    <p class="semi">A Mobile-First Ed-Tech Platform Helping Students Learn More Effectively</p>
+                    <p>With our extensive development efforts, we managed to successfully build an innovative mobile
+                        learning platform to help students learn concepts in a more interactive environment. </p>
+                    <p>As of now, UVII has already released its beta version where instructors could create a dedicated
+                        profile for their respective institutions. Moreover, thanks to the overall functionality of
+                        UVII, the brand has joined hands with some of the leading education-based technologies such as
+                        IMS Global and MagicEdTech. </p>
+                </div>
+                <div class="col-md-6 col-xl-8 mt-4 mt-xl-0">
+                    <div class="case-result-img">
+                        <img src="assets/images/uvi-result.webp" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+   
+</section>
+  </main>
+<?php
+include "footer.php";
+
+?>

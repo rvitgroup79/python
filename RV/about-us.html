@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <?php include "head-tag.php"; ?>
+    <link rel="canonical" href="https://rvtechnologies.com/about-us.html" />
+   <title>About Us</title>
+   <?php include "header-script.php"; ?>
+</head>
+<body>
+   <?php
+   $host = $_SERVER['REQUEST_URI'];
+$slug = "/about-us";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/about-us.html',TRUE,301);
+}
+$host = $_SERVER['REQUEST_URI'];
+$slug = "/about-us.html/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/about-us.html',TRUE,301);
+}
+$slug = "/about-us/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/about-us.html',TRUE,301);
+}
+   include "header-menu.php";
+   include "wp-load.php";
+   ?>
+
+ <main id="main" class="site-main" role="main">
+<section class="mad-sec mvp-sec about-sec" style="background-image:url(assets/images/about-banner.webp);">
+    <div class="container text-center">
+        <h1 class="h2">
+            <span><span class="mob-red">Building</span> digital products. <span class="mob-red">Scaling</span> teams.</span> <br>
+            <span class="d-none d-md-inline-block">We help transform your ideas into successful businesses</span></h1>
+    </div>
+    <a class="hero-go-to" href="#GoToBottom">
+        <img src="assets/images/go-to.webp" alt="">
+    </a>
+</section>
+
+<section id="GoToBottom" class="about-us-main p-100">
+    <div class="container">
+        <div class="heading-outer text-center pb-xl-3">
+            <h2 class="common-heading">
+                About Us
+            </h2>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-md-6 col-lg-8">
+                <img src="assets/images/about-pic.webp" alt="">
+            </div>
+            <div class="col-md-6 col-lg-4 pl-xl-2 pt-4 pt-lg-0">
+                <p>We are an award-winning, web and mobile app development company. With over 100+ full-time experts
+                    across gaming, mobile and web development, and digital marketing, we empower your business with our
+                    comprehensive, customized solutions. We see every project as a powerful opportunity to make a
+                    difference by enabling a startup or a small company to realize their vision. To make their dream
+                    ideas a reality. </p>
+                <p>Your mission is our mission, and that’s what powers us every day. </p>
+            </div>
+        </div>
+        
+        <div class="about-facts mt-4 mt-xl-5">
+            <div class="row pt-lg-5">
+                <div class="col-6 col-sm-3">
+                    <div class="about-box text-center">
+                        <div class="about-box-inner">
+                            <div class="about-box-inner-thumb">
+                                <i class="sprite second sprite-fac1"></i>
+                            </div>
+                            <h2><span class="counting" data-count="12">12</span><span>+</span></h2>
+                        </div>
+                        <p>Years in Business</p>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                    <div class="about-box text-center">
+                        <div class="about-box-inner">
+                            <div class="about-box-inner-thumb">
+                                <i class="sprite second sprite-fac2"></i>
+                            </div>
+                            <h2><span class="counting" data-count="120">120</span><span>+</span></h2>
+                        </div>
+                        <p>Team Size</p>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                    <div class="about-box text-center">
+                        <div class="about-box-inner">
+                            <div class="about-box-inner-thumb">
+                                <i class="sprite second sprite-fac3"></i>
+                            </div>
+                            <h2><span class="counting" data-count="750">750</span><span>+</span></h2>
+                        </div>
+                        <p>Happy Clients</p>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                    <div class="about-box text-center">
+                        <div class="about-box-inner">
+                            <div class="about-box-inner-thumb">
+                                <i class="sprite second sprite-fac4"></i>
+                            </div>
+                            <h2><span class="counting" data-count="10k">10</span>k<span>+</span></h2>
+                        </div>
+                        <p>Projects Completed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="awards_sec">
+    <div class="container"> 
+        <div class="row justify-content-center">
+            <div class="col-sm-6 col-md-4 col-xl-3 my-3">
+                <div class="award_box">
+                    <div class="award_box_thumb">
+                        <i class="sprite aw sprite-aww1"></i>
+                    </div>
+                    <div class="award_box_content">
+                        <span class="a">Rating</span>
+                        <span class="b">4.8</span>
+                        <span class="c"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star-half"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-xl-3 my-3">
+                <div class="award_box">
+                    <div class="award_box_thumb">
+                        <i class="sprite aw sprite-aww2"></i>
+                    </div>
+                    <div class="award_box_content">
+                        <span class="a">Rating</span>
+                        <span class="b">4.96</span>
+                        <span class="c"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star-half"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-xl-3 my-3">
+                <div class="award_box">
+                    <div class="award_box_thumb">
+                        <i class="sprite aw sprite-aww3"></i>
+                    </div>
+                    <div class="award_box_content">
+                        <span class="a">Rating</span>
+                        <span class="b">4.8</span>
+                        <span class="c"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star-half"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-xl-3 my-3">
+                <div class="award_box">
+                    <div class="award_box_thumb">
+                        <i class="sprite aw sprite-aww4"></i>
+                    </div>
+                    <div class="award_box_content">
+                        <span class="a">Rating</span>
+                        <span class="b">10</span>
+                    </div>
+                </div>
+            </div> 
+        </div>
+    </div>
+</section>
+    </div>
+</section>
+<!-- <section class="about-vdo">
+    <h2 class="d-none">&nbsp;</h2>
+    <div class="embed-responsive embed-responsive-16by9">
+    <iframe id="aboutVdo" class="embed-responsive-item" src="https://www.youtube.com/embed/GBzQbYo5fOA?rel=0" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+        </div>
+</section> -->
+<section class="our-story-sec p-100">
+    <div class="container">
+        <div class="heading-outer text-center">
+            <h2 class="common-heading">Our Story
+            </h2>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-md-6 col-lg-7 order-md-last">
+                <p>Our story starts back in 2007, in Chandigarh, with Ranjit and his friend Vipin. They were skilled PHP
+                    developers, but their jobs didn’t pay enough. To supplement their income they began taking on
+                    freelance projects. </p>
+                <p>Being talented developers, there was no dearth of projects for them. As their demand went up, Ranjit
+                    and Vipin also enhanced their expertise and constantly upskilled themselves. From PHP, they moved on
+                    to work on CMS projects with Joomla and WP. Soon, Ranjit and Vipin hung up their corporate boots and
+                    began working from a small home office. </p>
+                <p>With the size and number of projects continuously increasing, they saw the need to build a small
+                    team. Not long after, they bought office space and RV Technologies was born in 2012. By this time,
+                    they had expanded their services to include e-commerce development. </p>
+                <p>From then on, there has been no looking back for RV Technologies. Today, we have over a 100
+                    employees, and in 2019, we established our presence globally with offices in the UK and Canada. </p>
+                <p>What’s the secret of our success? It’s simple. We thrive in challenging ourselves. We never stop
+                    learning newer, faster technologies. We are always growing together with our clients. Most
+                    importantly, RV Technologies begins and ends with people. Our team of closely vetted experts is the
+                    magic behind the exceptional service and products we are able to deliver to you.</p>
+            </div>
+            <div class="col-md-6 col-lg-5 pr-xl-0 pt-4 pt-lg-0 left">
+                <img src="assets/images/our-story-pic.webp" alt="">
+            </div>
+        </div>
+    </div>
+</section>
+<section class="sec-mvp-dev our-values-sec p-100">
+    <div class="container">
+        <div class="heading-outer text-center pb-xl-3">
+            <h2 class="common-heading">
+                Our Values
+            </h2>
+            <p class="text-left pr-xl-4 mt-xl-4">Here at RV Technologies, we live by some core fundamental values, which
+                define us as individuals and as a team. We work as one, with a single goal in mind - achieving
+                successful outcomes for you. To this end, we have three fundamental values that we place above all else.
+            </p>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 col-lg-4 mt-5">
+                <div class="mvp-dev-box">
+                    <div class="mvp-dev-box-thumb">
+                        <i class="sprite second sprite-v1"></i>
+                    </div>
+                    <h4>Uncompromised Quality</h4>
+                    <p>We deliver off-the-charts results consistently because we prioritize quality over everything.
+                        Short deadlines? Tight budget? Nothing fazes us. We step up to meet your requirements in the
+                        best possible manner to give you results that will outperform the competition. </p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 mt-5">
+                <div class="mvp-dev-box">
+                    <div class="mvp-dev-box-thumb">
+                        <i class="sprite second sprite-v2"></i>
+                    </div>
+                    <h4>Full Transparency</h4>
+                    <p>We pride ourselves on being 100% honest and transparent through all our interactions and
+                        processes. Openness and trust go hand in hand. That’s how good decisions are born. Authenticity
+                        inspires us and it’s reflected in our work too.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 mt-5">
+                <div class="mvp-dev-box">
+                    <div class="mvp-dev-box-thumb">
+                        <i class="sprite second sprite-v3"></i>
+                    </div>
+                    <h4>Reliable Partnerships</h4>
+                    <p>We’re invested not just in our growth but yours too. The strength of our team lies in the ability
+                        to create strong bonds not just among themselves but also with our clients. A project is not
+                        just a business for us. It’s a long-standing partnership where we work as a close-knit team.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="life-at-rv">
+    <div class="container">
+        <div class="heading-outer text-center pb-xl-3">
+            <h2 class="common-heading"> Life at <span class="clr-red">RV Technologies</span> </h2>
+        </div>
+    </div>
+    <div class="life-slider">
+        <div><img src="assets/images/life-slide1.webp" alt=""></div>
+        <div><img src="assets/images/life-slide2.webp" alt=""></div>
+        <div><img src="assets/images/life-slide3.webp" alt=""></div>
+        <div><img src="assets/images/life-slide4.webp" alt=""></div>
+        <div><img src="assets/images/DSC000931.webp" alt=""></div>
+    </div>
+</section>
+
+<section class="core-team-sec p-100 mt-4">
+    <div class="container">
+    <div class="text-center w-100 mb-5"><a href="https://rvtechnologies.com/life-at-rv/" class="common-btn transparent-red">Explore More</a></div>
+        <div class="heading-outer text-center pt-3 pb-xl-5">
+            <h2 class="common-heading"> Meet Our <span class="clr-red">Core Team</span> </h2>
+        </div>
+        <!-- <div class="row">
+            <div class="col-12 pb-xl-5">
+                <div class="about-col ceo">
+                    <div class="about-col-thumb">
+                        <img src="assets/images/about-ceo.webp" alt="">
+                        <div class="about-description">
+                            <strong>Ranjit Singh</strong>
+                            <p>CEO</p>
+                        </div>
+                    </div>
+                    <p>Ranjit is the founder and leader of RV Technologies. He is a senior technology professional with 20+ years of experience in delivering web and mobile applications as well as gaming projects serving global clients. He has been building digital solutions right from the early days of internet and have earned hand on experience in all internet technologies right from the world wide web, email, websites, software products, apps, chatbots, data science, machine learning, AI, Blockchain and AR/VR. He considers respect, honesty, and hard work as the pillars of his successful journey so far and continues to abide by them.</p>
+                </div>
+            </div>
+        </div> -->
+        <div class="row core-team-row">
+            <div class="col-md-6">
+                <div class="about-col mt-5">
+                    <div class="about-col-thumb">
+                        <img src="assets/images/about-ceo.webp" alt="">
+                        <div class="about-description">
+                            <strong>Ranjit Singh</strong>
+                            <p>CEO</p>
+                        </div>
+                    </div>
+                    <p>Ranjit is the founder and leader of RV Technologies. He is a senior technology professional with 20+ years of experience in delivering web and mobile applications as well as gaming projects serving global clients. He has been building digital solutions right from the early days of internet and have earned hand on experience in all internet technologies right from the world wide web, email, websites, software products, apps, chatbots, data science, machine learning, AI, Blockchain and AR/VR. He considers respect, honesty, and hard work as the pillars of his successful journey so far and continues to abide by them.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="about-col mt-5">
+                    <div class="about-col-thumb">
+                        <img src="assets/images/yogesh.png" alt="">
+                        <div class="about-description">
+                            <strong>Yogesh Joshi</strong>
+                            <p>Director / CTO</p>
+                        </div>
+                    </div>
+                    <p>Yogesh Joshi is the Chief Technology Officer and Director at RV Technologies. With a robust background in technology and over 10 years of experience, Yogesh has been instrumental in driving the company's technical vision and innovation. His expertise spans a wide range of areas including web development, mobile applications, and gaming projects. His leadership, technical acumen, and commitment to excellence have been pivotal in RV Technologies’ growth and success.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="about-col mt-5">
+                    <div class="about-col-thumb">
+                        <img src="assets/images/anita-devi.webp" alt="">
+                        <div class="about-description">
+                            <strong>Anita Devi</strong>
+                            <p>Director</p>
+                        </div>
+                    </div>
+                    <p>Anita is a skilled manager and operations leader. She, like Ranjit, believes in empowering
+                        businesses with technology and has a deep commitment towards building strong partnerships. Apart
+                        from her role as the Company Director, her mission is to ensure nothing but quality service and
+                        experiences for both employees and clients. She believes sharp communication and meticulous
+                        planning are the keys to success.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+		        <div class="about-col mt-5">
+                    <div class="about-col-thumb">
+                        <img src="assets/images/inderjeet.webp" alt="">
+                        <div class="about-description">
+                            <strong>Inderjit Singh</strong>
+                            <p>Director, London</p>
+                        </div>
+                    </div>
+                    <p>Inderjit is the chief strategist in the team. As an exceptional marketer and salesperson,
+                        Inderjit understands the dynamics of business inside out. He has over 15 years of experience in
+                        developing strong business models and strategies to tackle organizational challenges with ease.
+                        He brings solid IT and business analytics expertise to the table and believes integrity and
+                        innovation are the foundation of a strong organization.</p>
+                </div>
+            
+            </div>
+
+           <!--  <div class="col-md-6">
+                <div class="about-col mt-5">
+                    <div class="about-col-thumb">
+                        <img src="assets/images/sandeep.webp" alt="">
+                        <div class="about-description">
+                            <strong>Sandeep Kumar</strong>
+                            <p>Senior Project Manager</p>
+                        </div>
+                    </div>
+                    <p>Sandeep oversees all our projects. He has a knack for setting deadlines and achieving them well
+                        ahead of time. As a seasoned project manager, Sandeep explores every client’s business goals
+                        in-depth and forms a plan of action with a sharp eye on the bottom-line. Over his 13+ years of
+                        experience, Sandeep has successfully executed a variety of client projects to achieve tangible,
+                        long-term results. He believes credibility and trust are the most important values for getting
+                        ahead in life. 
+                    </p>
+                </div>
+            </div> -->
+
+            <!-- <div class="col-md-6">
+               <div class="about-col mt-5">
+                    <div class="about-col-thumb">
+                        <img src="assets/images/manjit.webp" alt="">
+                        <div class="about-description">
+                            <strong>Manjit Singh</strong>
+                            <p>Senior Project Manager</p>
+                        </div>
+                    </div>
+                    <p>Manjit is a seasoned project manager with a proven track record of managing digital projects of
+                        all sizes and complexities. With his extensive experience in building high-quality websites and
+                        applications, Manjit and his team have always delivered robust solutions to our clients across
+                        industries. He prides in playing a key role in our company’s growth and that of all our clients.
+                    </p>
+                </div>
+            </div> -->
+            <div class="col-md-6">
+            <div class="about-col mt-5">
+                    <div class="about-col-thumb">
+                        <img src="assets/images/surya.webp" alt="">
+                        <div class="about-description">
+                            <strong>Surya Prakash Sharma</strong>
+                            <p>Digital Marketing Manager</p>
+                        </div>
+                    </div>
+                    <p>Surya Prakash is our digital marketing manager and an outstanding one at that. For over 8 years,
+                        he has been developing creative, tech-forward, and data-driven digital branding and marketing
+                        solutions. His ingenuity in understanding a client’s problem and accordingly planning out a
+                        strategic solution has been consistently appreciated. Surya Prakash believes that continuous
+                        learning and quality are key drivers of personal and professional growth.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="about-col mt-5">
+                    <div class="about-col-thumb">
+                        <img src="assets/images/satya.webp" alt="">
+                        <div class="about-description">
+                            <strong>Satyadeo Sathi</strong>
+                            <p>Design Production Manager</p>
+                        </div>
+                    </div>
+                    <p>Satyadeo is a skilled design production manager with a proven track record of managing projects
+                        of all sizes and complexexities. Over his 14 years of experience, Satyadeo has successfully
+                        executed a variety of client projects to achieve tangible, long-term results. He believes
+                        credibility and trust are the most important values for getting ahead in life.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+<?php
+
+include "footer.php";
+
+?>

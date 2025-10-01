@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <?php include "head-tag.php"; ?>
+    <link rel="canonical" href="https://rvtechnologies.com/media-and-entertainment-app-solution.html" />
+    <!-- <meta name="description" content="We have core expertise in providing customized media & entertainment app development solutions for different platforms. Get innovative media apps with intuitive design.">
+    <meta name="title" content="OTT Solutions - Entertainment App Development Company"> -->
+   <title>Contact Us</title>
+   <?php include "header-script.php"; ?>
+</head>
+<body>
+   <?php
+   $slug = "/contact-us";
+   if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/contact-us.html',TRUE,301);
+}
+$host = $_SERVER['REQUEST_URI'];
+$slug = "/contact-us.html/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/contact-us.html',TRUE,301);
+}
+$slug = "/contact-us/";
+if($host == $slug){
+
+    header('Location: https://rvtechnologies.com/contact-us.html',TRUE,301);
+}
+   include "header-menu.php";
+   include "wp-load.php";
+   ?>
+   <main id="main" class="site-main" role="main">
+<section class="contact-sec p-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6 col-lg-7 col-xl-8 left pr-lg-5">
+                <div class="heading-outer pb-3">
+                    <h1 class="h2 common-heading">Contact Us</h1>
+                    <p class="font20">Want to discuss your project requirements with us? Fill the form below and
+                        we will contact you ASAP.</p>
+                </div>
+                <form action="contact-form.php" class="needs-validation" method="post" novalidate>
+                    <div class="row">
+                        <div class="col-12 mt-2">
+                        <div class="floats-outer">
+                            <input type="text" class="form-control" name="username" id="validationCustom01" placeholder="&nbsp;"  required="">
+                            <label>What's your name<sup>*</sup></label>
+                        </div>
+                        </div>
+                        <div class="col-12 mt-2">
+                        <div class="floats-outer">
+                            <input type="email" class="form-control" name="usernmail" id="validationCustom02" placeholder="&nbsp;" required="">
+                            <label>Enter your email address<sup>*</sup></label>
+                        </div>
+                        </div>
+                        <div class="col-12 mt-2">
+                        <div class="floats-outer">
+                            <input type="text" class="form-control" name="phone" placeholder="&nbsp;" >
+                            <label>Phone No</label>
+                        </div>
+                        </div>
+                        <div class="col-12 mt-2">
+                        <div class="floats-outer">
+                            <textarea class="form-control" rows="2" name="content" id="validationCustom03" placeholder="&nbsp;" required=""></textarea>
+                            <label>How can we help you?<sup>*</sup></label>
+                        </div>
+                        </div>
+
+                        <div class="col-12 mt-4 mt-xl-5">
+                            <input type="submit" value="Submit" name="send" class="common-btn">
+                        </div>
+                    </div>
+                </form> 
+            </div>
+            <div class="col-sm-6 col-lg-5 col-xl-4 right pr-lg-5 mt-4">
+                <h3 class="pb-3 pb-xl-4">Want to contact us
+                    directly?</h3>
+                <h4>New Project Inquiries</h4>
+                <a href="mailto:contact@rvtechnologies.com">contact@rvtechnologies.com</a>
+                <h4>Careers</h4>
+                <a href="mailto:hr@rvtechnologies.com">hr@rvtechnologies.com</a>
+                <h4>Other Inquries</h4>
+                <a href="mailto:info@rvtechnologies.com">info@rvtechnologies.com</a>
+
+            </div>
+        </div>
+    </div>
+</section>
+<?php include "footer.php"; ?>
