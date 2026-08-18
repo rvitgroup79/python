@@ -1,0 +1,76 @@
+# ── SPA routing ────────────────────────────────────────────────────────────────
+# Send every request that doesn't match a real file to index.html
+Options -MultiViews
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [L]
+
+# ── MIME types ─────────────────────────────────────────────────────────────────
+AddType text/css                  .css
+AddType application/javascript    .js
+AddType image/svg+xml             .svg
+AddType image/webp                .webp
+AddType font/woff2                .woff2
+
+# ── Brotli compression (faster than gzip, modern servers) ──────────────────────
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html
+  AddOutputFilterByType BROTLI_COMPRESS text/css
+  AddOutputFilterByType BROTLI_COMPRESS application/javascript
+  AddOutputFilterByType BROTLI_COMPRESS application/json
+  AddOutputFilterByType BROTLI_COMPRESS image/svg+xml
+  AddOutputFilterByType BROTLI_COMPRESS font/woff2
+</IfModule>
+
+# ── GZIP compression (fallback for older servers) ───────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE font/woff2
+</IfModule>
+
+# ── Browser caching ────────────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Vite hashed assets (e.g. index-AbCdEfGh.js) — safe to cache forever
+  <FilesMatch "-[A-Za-z0-9_]{8}\.(css|js)$">
+    ExpiresDefault "access plus 1 year"
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Images & icons
+  <FilesMatch "\.(webp|svg|png|jpg|jpeg|gif|ico)$">
+    ExpiresDefault "access plus 3 months"
+    Header set Cache-Control "public, max-age=7776000"
+  </FilesMatch>
+
+  # HTML — never cache (so new deployments are picked up immediately)
+  <FilesMatch "\.html$">
+    ExpiresDefault "access plus 0 seconds"
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# ── Keep-Alive (reuse connections for faster multi-asset loads) ─────────────────
+<IfModule mod_headers.c>
+  Header set Connection keep-alive
+</IfModule>
+
+# ── Vary header for correct CDN/proxy caching ───────────────────────────────────
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|html)$">
+    Header append Vary Accept-Encoding
+  </FilesMatch>
+</IfModule>
+
+# ── Security headers ───────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
