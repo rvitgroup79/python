@@ -19,6 +19,11 @@ Built for LONG runs:
   * Status — `<output>.status.json` is rewritten atomically as it goes
     ({state, total, done, found, ...}) so any watcher (the GUI, or you) can see
     progress even if the launching window was closed.
+  * Registry — every background job is recorded with the command that started
+    it (see JOBS_FILE), so anything a reboot or a crash cut short can be
+    restarted later: `email_extract_worker.py --resume-unfinished`.
+
+Only addresses actually found on the site are written. Nothing is synthesised.
 """
 
 from __future__ import annotations
@@ -27,14 +32,70 @@ import csv
 import glob
 import json
 import os
+import re
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+import autostart
 import email_scraper
 import email_verifier
+import pipeline_layout as layout
 
 URL_CANDIDATES = ("website", "domain", "url", "domain_url")
+
+# The one file an extraction leaves behind. No folder is created for it: what
+# the crawler finds is Reoon-ready, so it belongs with the rest of the campaign.
+EXTRACTED_READY_NAME = layout.EXTRACTED_READY_FILENAME
+
+# The extracted file sits in 02_Active_Ready_For_Reoon next to the verifier's
+# own active_ready_NNN.csv, so it gets the SAME columns in the SAME order —
+# both files are the same kind of thing and go to Reoon together. These are the
+# trailing status columns; the rest comes from websitechk.KEEP_COLUMNS.
+READY_EXTRA_COLUMNS = ("Status", "Status Code",
+                       "vr_status", "vr_role", "vr_disposable")
+
+# Columns the crawl adds for its own bookkeeping. They are dropped from the
+# final file — every row in it has an email, so there is nothing to report.
+WORKING_COLUMNS = ("scrape_status",)
+
+
+def ready_fieldnames(fieldnames):
+    """The columns of a finished ready-for-Reoon file, in the verifier's order.
+
+    Identical to what verifier_gui writes into active_ready_NNN.csv: website,
+    email, whichever of KEEP_COLUMNS the data has, then the status columns.
+    Falls back to 'whatever came in, minus our bookkeeping' if websitechk is
+    not importable for some reason."""
+    fields = [c for c in fieldnames if c not in WORKING_COLUMNS]
+    try:
+        # Imported here, not at module load: it pulls in pandas, and a run with
+        # --no-prefilter never needs it.
+        import websitechk
+        return websitechk.keep_fields(fields + list(READY_EXTRA_COLUMNS),
+                                      extra=READY_EXTRA_COLUMNS)
+    except Exception:
+        for extra in READY_EXTRA_COLUMNS:
+            if extra not in fields:
+                fields.append(extra)
+        return fields
+
+# Cap: a single domain never contributes more than this many emails to the final
+# file. scrape_one returns emails best-first, so [:MAX_EMAILS_PER_DOMAIN] keeps
+# the best ones.
+MAX_EMAILS_PER_DOMAIN = 5
+
+
+def domain_key(value: str) -> str:
+    """Normalise a website/URL cell to a bare domain for per-domain grouping."""
+    from urllib.parse import urlparse
+    v = str(value or "").strip().lower()
+    if "://" in v:
+        v = urlparse(v).netloc
+    v = v.split("/")[0].split(":")[0]
+    if v.startswith("www."):
+        v = v[4:]
+    return v
 
 # After crawling, the found emails are re-checked (syntax/disposable/role/dupe)
 # and the good ones written to ONE final file next to the extracted output:
@@ -43,8 +104,12 @@ URL_CANDIDATES = ("website", "domain", "url", "domain_url")
 
 def prefilter_found(output_path, *, reject_roles=None, dedupe=True,
                     records_per_file=25000, log=print):
-    """Re-check the emails in an extracted CSV; write the good ones to ONE final
-    file <name>_ready_for_reoon.csv beside it. Returns counts."""
+    """Re-check the emails in an extracted CSV and write the good ones out.
+
+    The result carries the SAME columns as the verifier's own ready files (see
+    ready_fieldnames) — the crawl's bookkeeping columns are dropped. Returns
+    counts. run_extraction then moves this over the raw extract, so the run
+    leaves exactly one file behind."""
     base = output_path[:-4] if output_path.lower().endswith(".csv") else output_path
     if base.endswith("_extracted"):
         base = base[:-len("_extracted")]
@@ -55,13 +120,14 @@ def prefilter_found(output_path, *, reject_roles=None, dedupe=True,
         rows = list(reader)
         fieldnames = list(reader.fieldnames or [])
     ecol = email_verifier.pick_email_column(fieldnames) or "emails"
-    out_fields = list(fieldnames)
-    for extra in ("vr_status", "vr_role", "vr_disposable"):
-        if extra not in out_fields:
-            out_fields.append(extra)
+    ucol = pick_url_column(fieldnames, None)
+    # Same columns, same order, as the verifier's active_ready_NNN.csv — this
+    # file lands in the same folder and goes to Reoon with them.
+    out_fields = ready_fieldnames(fieldnames)
 
     disposable = set(email_verifier.DISPOSABLE_DOMAINS)
     seen = set()
+    per_domain = defaultdict(int)          # cap emails kept per website/domain
     n_ready = n_filtered = 0
     reasons = defaultdict(int)
     os.makedirs(os.path.dirname(os.path.abspath(ready_path)) or ".", exist_ok=True)
@@ -70,6 +136,7 @@ def prefilter_found(output_path, *, reject_roles=None, dedupe=True,
         w = csv.DictWriter(rf, fieldnames=out_fields, extrasaction="ignore")
         w.writeheader()
         for row in rows:
+            dk = domain_key(row.get(ucol, "")) if ucol else ""
             for em in email_verifier.extract_emails(row.get(ecol, "")):
                 res = email_verifier.check(em, disposable, reject_roles)
                 if dedupe and res.bucket == "clean":
@@ -77,7 +144,11 @@ def prefilter_found(output_path, *, reject_roles=None, dedupe=True,
                         res.bucket, res.status = "rejected", "duplicate"
                     else:
                         seen.add(res.canonical)
+                if res.bucket == "clean" and dk and per_domain[dk] >= MAX_EMAILS_PER_DOMAIN:
+                    res.bucket, res.status = "rejected", "over_domain_cap"
                 if res.bucket == "clean":
+                    if dk:
+                        per_domain[dk] += 1
                     w.writerow({**row, ecol: res.email, "vr_status": res.status,
                                 "vr_role": "yes" if res.is_role else "",
                                 "vr_disposable": "yes" if res.is_disposable else ""})
@@ -96,16 +167,25 @@ def merge_extracted(folder, out_path, *, reject_roles=None, dedupe=True,
     """Merge every extracted-email CSV in `folder` into ONE file, re-running
     validation (syntax/disposable/role) and GLOBAL dedupe across all files.
 
-    Prefers `*_ready_for_reoon.csv`; if none, falls back to `*_extracted.csv`.
+    Picks up this tool's own results (Extracted_Emails_Ready_For_Reoon*.csv)
+    and the older `*_ready_for_reoon.csv` / `*_extracted.csv` names. Nothing
+    else in the folder is touched — merging inside a campaign's 02 folder will
+    not swallow the verifier's own active_ready_*.csv files.
     Columns are unioned across files. Returns a counts dict."""
-    files = sorted(glob.glob(os.path.join(folder, "*_ready_for_reoon.csv")))
-    source = "ready_for_reoon"
-    if not files:
-        files = sorted(glob.glob(os.path.join(folder, "*_extracted.csv")))
-        source = "extracted"
+    base = os.path.splitext(EXTRACTED_READY_NAME)[0]
+    patterns = [f"{base}*.csv", "*_ready_for_reoon.csv", "*_extracted.csv"]
+    files, source = [], ""
+    for pattern in patterns:
+        found = sorted(glob.glob(os.path.join(folder, pattern)))
+        # A merge output from an earlier run must not be merged into itself.
+        found = [f for f in found
+                 if os.path.abspath(f) != os.path.abspath(out_path)]
+        if found:
+            files, source = found, pattern
+            break
     if not files:
         raise FileNotFoundError(
-            f"No extracted CSVs (*_ready_for_reoon.csv / *_extracted.csv) in {folder}")
+            f"No extracted CSVs ({' / '.join(patterns)}) in {folder}")
 
     # read all rows; union column order across files
     all_rows, field_order, seen_fields = [], [], set()
@@ -119,13 +199,12 @@ def merge_extracted(folder, out_path, *, reject_roles=None, dedupe=True,
             all_rows.extend(reader)
 
     ecol = email_verifier.pick_email_column(field_order) or "emails"
-    out_fields = list(field_order)
-    for extra in ("vr_status", "vr_role", "vr_disposable"):
-        if extra not in out_fields:
-            out_fields.append(extra)
-
+    ucol = pick_url_column(field_order, None)
+    out_fields = ready_fieldnames(field_order)   # same columns as every other
+                                                 # ready-for-Reoon file
     disposable = set(email_verifier.DISPOSABLE_DOMAINS)
     seen = set()
+    per_domain = defaultdict(int)          # cap emails kept per website/domain
     n_ready = n_filtered = 0
     reasons = defaultdict(int)
     os.makedirs(os.path.dirname(os.path.abspath(out_path)) or ".", exist_ok=True)
@@ -134,6 +213,7 @@ def merge_extracted(folder, out_path, *, reject_roles=None, dedupe=True,
         w = csv.DictWriter(of, fieldnames=out_fields, extrasaction="ignore")
         w.writeheader()
         for row in all_rows:
+            dk = domain_key(row.get(ucol, "")) if ucol else ""
             for em in email_verifier.extract_emails(row.get(ecol, "")):
                 res = email_verifier.check(em, disposable, reject_roles)
                 if dedupe and res.bucket == "clean":
@@ -141,7 +221,11 @@ def merge_extracted(folder, out_path, *, reject_roles=None, dedupe=True,
                         res.bucket, res.status = "rejected", "duplicate"
                     else:
                         seen.add(res.canonical)
+                if res.bucket == "clean" and dk and per_domain[dk] >= MAX_EMAILS_PER_DOMAIN:
+                    res.bucket, res.status = "rejected", "over_domain_cap"
                 if res.bucket == "clean":
+                    if dk:
+                        per_domain[dk] += 1
                     w.writerow({**row, ecol: res.email, "vr_status": res.status,
                                 "vr_role": "yes" if res.is_role else "",
                                 "vr_disposable": "yes" if res.is_disposable else ""})
@@ -211,6 +295,127 @@ def read_status(output_path: str):
         return None
 
 
+# --------------------------------------------------------------------------- #
+# Job registry — what is running, and what never finished
+# --------------------------------------------------------------------------- #
+# Every background job records the exact command that started it. That is what
+# makes an interrupted run restartable: a power cut, a reboot or a killed
+# process leaves the job in the registry with state "running" and a stale
+# timestamp, and re-issuing its command resumes it from its own checkpoint (no
+# site is ever crawled twice).
+#
+# Shared by the GUI and the headless worker so both see the same list.
+
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+# The GUI and every worker process it spawns MUST agree on this path, or a
+# finished job would not be stamped and would look resumable forever. Override
+# with EXTRACTOR_JOBS_FILE (it is inherited by the detached workers).
+JOBS_FILE = os.environ.get(
+    "EXTRACTOR_JOBS_FILE", os.path.join(_THIS_DIR, ".extractor_jobs.json"))
+
+# A job in one of these states is over and is never auto-resumed. "stopped"
+# counts as over on purpose — you asked it to stop.
+FINISHED_STATES = ("done", "stopped")
+
+
+def load_jobs() -> list:
+    """Every registered job, newest last. [] if the registry is missing."""
+    try:
+        with open(JOBS_FILE, encoding="utf-8") as f:
+            jobs = json.load(f)
+        return jobs if isinstance(jobs, list) else []
+    except Exception:
+        return []
+
+
+def save_jobs(jobs) -> None:
+    try:
+        _write_json_atomic(JOBS_FILE, list(jobs))
+    except Exception:
+        pass
+
+
+def register_job(output_path, input_path=None, cmd=None, kind="file") -> None:
+    """Record a launched job (replacing any earlier entry for the same output).
+
+    `cmd` is the argv that started it — store it and the job can be restarted
+    later, by the GUI button or automatically after a reboot.
+    """
+    key = os.path.abspath(output_path)
+    jobs = [j for j in load_jobs() if j.get("output") != key]
+    jobs.append({"kind": kind, "input": input_path, "output": key,
+                 "cmd": list(cmd) if cmd else None, "started": time.time()})
+    save_jobs(jobs)
+
+
+def forget_job(output_path) -> None:
+    key = os.path.abspath(output_path)
+    save_jobs([j for j in load_jobs() if j.get("output") != key])
+
+
+def mark_job_finished(output_path, state) -> None:
+    """Stamp a job's final state into the registry.
+
+    Needed because a completed single-file run DELETES its status.json (the
+    whole point of that mode is to leave one file behind). Without this stamp a
+    finished job would read as "unknown" and get restarted."""
+    key = os.path.abspath(output_path)
+    jobs = load_jobs()
+    hit = False
+    for job in jobs:
+        if job.get("output") == key:
+            job["final_state"] = state
+            job["finished_at"] = time.time()
+            hit = True
+    if hit:
+        save_jobs(jobs)
+
+
+def job_state(job) -> str:
+    """'done' / 'stopped' / 'running' / 'error' / 'unknown' for one job.
+
+    The recorded final_state is checked FIRST for both kinds of job, because a
+    finished run tidies its bookkeeping files away — without the stamp, a
+    completed job would read as "unknown" and be restarted forever."""
+    out = job.get("output", "")
+    if job.get("final_state"):
+        return job["final_state"]
+    if job.get("kind") == "folder":
+        st = read_batch_status(out) or {}
+    elif os.path.exists(done_path(out)):
+        return "done"
+    else:
+        st = read_status(out) or {}
+
+    state = st.get("state") or "unknown"
+    # "running" in a file only means nobody got to write "done". Check the
+    # process before believing it, or a job killed by a power cut looks busy
+    # forever and never shows up as something you need to resume.
+    if state == "running" and not autostart.pid_alive(st.get("pid")):
+        return "interrupted"
+    return state
+
+
+def unfinished_jobs() -> list:
+    """Jobs that were interrupted and CAN be restarted — i.e. not finished, not
+    deliberately stopped, not still running, and with a command to re-issue.
+
+    "still running" matters: job_state() only reports "running" when the process
+    is genuinely alive, and relaunching one of those would put two workers on
+    the same output file."""
+    out = []
+    for job in load_jobs():
+        if not job.get("cmd"):
+            continue
+        if job_state(job) in FINISHED_STATES + ("running",):
+            continue
+        if not os.path.isfile(str(job.get("input") or "")) and \
+                job.get("kind") == "file":
+            continue                     # input has gone away — nothing to do
+        out.append(job)
+    return out
+
+
 def _load_checkpoint(output_path: str) -> set:
     p = checkpoint_path(output_path)
     if not os.path.exists(p):
@@ -227,19 +432,27 @@ def _load_checkpoint(output_path: str) -> set:
 # --------------------------------------------------------------------------- #
 
 def run_extraction(input_path, output_path, *, url_col="website",
-                   email_col="emails", workers=20, pages=5, only_missing=True,
+                   email_col="emails", workers=20, pages=3, only_missing=True,
                    resume=True, progress_cb=None, should_stop=None,
-                   prefilter=False, reject_roles=None, dedupe=True):
+                   prefilter=False, reject_roles=None, dedupe=True,
+                   google_fallback=False, single_file=True):
     """Crawl + fill emails. Returns a summary dict.
 
     progress_cb(status_dict) — optional, called periodically (for the GUI).
     should_stop() -> bool    — optional, checked between sites for a clean stop.
     prefilter                — if True, after a full crawl the found emails are
                                re-checked and the good ones written to a separate
-                               07_Extracted_Ready_For_Reoon folder (not merged).
+                               <name>_ready_for_reoon.csv beside the output.
     """
     started = time.time()
     os.makedirs(os.path.dirname(os.path.abspath(output_path)) or ".", exist_ok=True)
+
+    # Google search is the only recovery fallback, and it is opt-in. Sites the
+    # crawl leaves empty stay empty — no invented role addresses.
+    try:
+        email_scraper.set_options(google_fallback=google_fallback)
+    except Exception:
+        pass
 
     def emit(state, done, total, found, added, empty):
         data = {
@@ -343,7 +556,8 @@ def run_extraction(input_path, output_path, *, url_col="website",
                             emails = []
                         for r in key_to_rows[k]:
                             if emails:
-                                for em in emails:
+                                # keep only the best N emails for this domain
+                                for em in emails[:MAX_EMAILS_PER_DOMAIN]:
                                     nr = dict(r)
                                     nr[ecol] = em
                                     nr["scrape_status"] = "found"
@@ -372,7 +586,7 @@ def run_extraction(input_path, output_path, *, url_col="website",
     state = "stopped" if stopped else "done"
     summary = emit(state, done, total, found, added, empty)
 
-    # After a COMPLETE crawl, re-check found emails into a separate ready folder.
+    # After a COMPLETE crawl, re-check found emails into the final ready file.
     pf = None
     if state == "done" and prefilter:
         try:
@@ -380,7 +594,6 @@ def run_extraction(input_path, output_path, *, url_col="website",
                                  dedupe=dedupe)
             summary["extracted_ready"] = pf["extracted_ready"]
             summary["extracted_filtered"] = pf["extracted_filtered"]
-            _write_json_atomic(status_path(output_path), summary)
         except Exception as e:
             if progress_cb:
                 try:
@@ -388,7 +601,32 @@ def run_extraction(input_path, output_path, *, url_col="website",
                 except Exception:
                     pass
 
-    if state == "done":
+    # The single deliverable: the validated ready file if we made one, else the
+    # raw extracted CSV.
+    final_path = pf["ready_path"] if pf is not None else output_path
+    summary["final_file"] = final_path
+    _write_json_atomic(status_path(output_path), summary)
+
+    if state == "done" and single_file:
+        # Collapse to ONE file, keeping the name the caller asked for. The
+        # validated rows REPLACE the raw extract in place, so you end up with
+        # exactly `output_path` and nothing else — no _extracted, no
+        # _ready_for_reoon suffix stacked on top of an already-long name.
+        if pf is not None and os.path.abspath(final_path) != os.path.abspath(output_path):
+            try:
+                os.replace(final_path, output_path)
+                final_path = output_path
+                summary["final_file"] = final_path
+            except OSError:
+                pass                        # keep both rather than lose either
+        for p in (stop_path(output_path), checkpoint_path(output_path),
+                  status_path(output_path), done_path(output_path)):
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+    elif state == "done":
+        # Legacy layout: keep sidecars + drop a DONE.txt summary.
         try:
             with open(done_path(output_path), "w", encoding="utf-8") as f:
                 f.write(f"Email extraction complete.\n"
@@ -405,11 +643,212 @@ def run_extraction(input_path, output_path, *, url_col="website",
                             f"Ready file      : {pf['ready_path']}\n")
         except Exception:
             pass
-        # clean up sidecars we no longer need (keeps the folder tidy)
         for p in (stop_path(output_path), checkpoint_path(output_path)):
             try:
                 os.remove(p)
             except OSError:
                 pass
 
+    # Record the outcome in the registry. This has to happen even though the
+    # status file was just deleted above — otherwise a finished job would look
+    # "unknown" and --resume-unfinished would start it all over again.
+    mark_job_finished(output_path, state)
     return summary
+
+
+# --------------------------------------------------------------------------- #
+# Batch: process a whole folder (or a list) of CSVs — one file at a time
+# --------------------------------------------------------------------------- #
+
+BATCH_STATUS_NAME = "_batch_status.json"
+BATCH_STOP_NAME = "_batch.STOP"
+
+
+def batch_status_path(output_dir: str) -> str:
+    return os.path.join(output_dir, BATCH_STATUS_NAME)
+
+
+def batch_stop_path(output_dir: str) -> str:
+    return os.path.join(output_dir, BATCH_STOP_NAME)
+
+
+def read_batch_status(output_dir: str):
+    try:
+        with open(batch_status_path(output_dir), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def find_input_csvs(folder: str) -> list:
+    """Top-level *.csv in `folder` (NO recursion), excluding files we generate.
+    Sorted for stable order.
+
+    The exclusion matters because a batch can now write its results into the
+    same folder it read from — without it, a second run would try to extract
+    emails from its own output."""
+    out = []
+    base = os.path.splitext(EXTRACTED_READY_NAME)[0].lower()
+    try:
+        names = os.listdir(folder)
+    except OSError:
+        return out
+    for name in sorted(names):
+        low = name.lower()
+        if not low.endswith(".csv"):
+            continue
+        if low.startswith(base):                          # our own output
+            continue
+        if low.endswith("_extracted.csv") or low.endswith("_ready_for_reoon.csv"):
+            continue                                      # older naming
+        full = os.path.join(folder, name)
+        if os.path.isfile(full):                 # top level only, not subdirs
+            out.append(full)
+    return out
+
+
+def batch_output_name(input_file: str) -> str:
+    """The single file one input of a BATCH leaves behind.
+
+    A batch has many inputs, so the names have to differ — the trailing number
+    of the input is used when there is one, which is the normal case:
+
+        active_no_email_003.csv -> Extracted_Emails_Ready_For_Reoon_003.csv
+        my_leads.csv            -> Extracted_Emails_Ready_For_Reoon_my_leads.csv
+
+    (Single-file runs just use EXTRACTED_READY_NAME, with no tag at all.)
+    """
+    stem = os.path.splitext(os.path.basename(input_file))[0]
+    match = re.search(r"(\d+)$", stem)
+    tag = match.group(1) if match else re.sub(r"[^A-Za-z0-9]+", "_", stem).strip("_")
+    base = os.path.splitext(EXTRACTED_READY_NAME)[0]
+    return f"{base}_{tag}.csv" if tag else EXTRACTED_READY_NAME
+
+
+def _final_for(input_file: str, output_dir: str, prefilter: bool) -> tuple:
+    """(output_path, final_path) for one input file inside output_dir.
+
+    Both are the SAME path: the validated rows replace the raw extract in
+    place, so each input leaves exactly one file behind and nothing else."""
+    path = os.path.join(output_dir, batch_output_name(input_file))
+    return path, path
+
+
+def run_extraction_files(files, output_dir, *, url_col="website",
+                         email_col="emails", workers=20, pages=3,
+                         only_missing=True, prefilter=True, reject_roles=None,
+                         dedupe=True, google_fallback=False,
+                         progress_cb=None, should_stop=None, log=print) -> dict:
+    """Extract emails for each CSV in `files`, ONE AT A TIME, into output_dir.
+
+    Resumable: a file whose final output already exists is skipped, so re-running
+    after a crash/stop continues where it left off. A part-finished file resumes
+    from its own checkpoint. Stop cleanly by creating `_batch.STOP` in output_dir
+    (or via should_stop) — it finishes the row in flight, between/within files.
+    """
+    output_dir = os.path.abspath(output_dir)
+    os.makedirs(output_dir, exist_ok=True)
+    total = len(files)
+
+    def batch_stopped():
+        return bool(should_stop and should_stop()) or \
+            os.path.exists(batch_stop_path(output_dir))
+
+    def emit(state, idx, current, done, skipped, errors):
+        data = {"state": state, "output_dir": output_dir, "files_total": total,
+                "files_index": idx, "current_file": current, "files_done": done,
+                "files_skipped": skipped, "files_errored": errors,
+                "pid": os.getpid(), "updated_at": time.time()}
+        _write_json_atomic(batch_status_path(output_dir), data)
+        if progress_cb:
+            try:
+                progress_cb(data)
+            except Exception:
+                pass
+        return data
+
+    done = skipped = errors = 0
+    per_file = []
+    log(f"Batch: {total} file(s) -> {output_dir}")
+    emit("running", 0, "", done, skipped, errors)
+
+    for idx, f in enumerate(files, start=1):
+        if batch_stopped():
+            log("Batch stopped.")
+            emit("stopped", idx - 1, "", done, skipped, errors)
+            return {"state": "stopped", "files_total": total, "files_done": done,
+                    "files_skipped": skipped, "files_errored": errors,
+                    "output_dir": output_dir, "per_file": per_file}
+
+        name = os.path.basename(f)
+        out_path, final = _final_for(f, output_dir, prefilter)
+        if os.path.exists(final):
+            skipped += 1
+            log(f"[{idx}/{total}] skip (already done): {name}")
+            emit("running", idx, name, done, skipped, errors)
+            continue
+
+        log(f"[{idx}/{total}] extracting: {name}")
+        emit("running", idx, name, done, skipped, errors)
+        try:
+            summary = run_extraction(
+                f, out_path, url_col=url_col, email_col=email_col,
+                workers=workers, pages=pages, only_missing=only_missing,
+                resume=True, prefilter=prefilter, reject_roles=reject_roles,
+                dedupe=dedupe, google_fallback=google_fallback,
+                single_file=True, should_stop=batch_stopped)
+        except Exception as e:
+            errors += 1
+            log(f"[{idx}/{total}] ERROR {name}: {type(e).__name__}: {e}")
+            per_file.append({"file": f, "error": str(e)})
+            emit("running", idx, name, done, skipped, errors)
+            continue
+
+        if summary.get("state") == "stopped":
+            log("Batch stopped mid-file (will resume this file next run).")
+            emit("stopped", idx, name, done, skipped, errors)
+            return {"state": "stopped", "files_total": total, "files_done": done,
+                    "files_skipped": skipped, "files_errored": errors,
+                    "output_dir": output_dir, "per_file": per_file}
+
+        done += 1
+        per_file.append({"file": f, "final": summary.get("final_file"),
+                         "emails": summary.get("extracted_ready",
+                                               summary.get("emails_added", 0))})
+        log(f"[{idx}/{total}] done: {name} -> "
+            f"{os.path.basename(summary.get('final_file', ''))}")
+        emit("running", idx, name, done, skipped, errors)
+
+    # finished cleanly — drop the stop marker if any, keep the status file
+    try:
+        os.remove(batch_stop_path(output_dir))
+    except OSError:
+        pass
+    log(f"\nBatch complete. Extracted {done}, skipped {skipped} already-done, "
+        f"{errors} error(s), {total} total.")
+    summary = emit("done", total, "", done, skipped, errors) | {
+        "state": "done", "per_file": per_file}
+    # Stamp the outcome, then clear the bookkeeping files: the output folder is
+    # a deliverable folder, and a finished batch should leave only its results.
+    mark_job_finished(output_dir, "done")
+    for p in (batch_status_path(output_dir), batch_stop_path(output_dir)):
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+    return summary
+
+
+def run_extraction_folder(folder, *, output_dir=None, **kwargs) -> dict:
+    """Extract emails for every TOP-LEVEL CSV in `folder`, one file at a time.
+
+    Outputs go to `output_dir` (default: <folder>/Extracted_Emails). Subfolders
+    are ignored. See run_extraction_files for resume/stop behaviour.
+    """
+    folder = os.path.abspath(folder)
+    if output_dir is None:
+        output_dir = os.path.join(folder, "Extracted_Emails")
+    files = find_input_csvs(folder)
+    log = kwargs.get("log", print)
+    log(f"Found {len(files)} top-level CSV file(s) in:\n  {folder}")
+    return run_extraction_files(files, output_dir, **kwargs)

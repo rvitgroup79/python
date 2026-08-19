@@ -32,6 +32,12 @@ ACCENT = "#1a4d8f"
 
 # Each step: (badge, title, description, script, needs_key)
 STEPS = [
+    ("A", "Unattended — process a whole folder by itself",
+     "Point it at a folder of CSVs and walk away. Every file goes through "
+     "cleanup, the website check, the email pre-filter and the email crawl on "
+     "its own, one after another, with a rest in between. It resumes by itself "
+     "after a restart. No buttons to press once it starts.",
+     "auto_pipeline_gui.py", False),
     ("1", "Verify websites & emails",
      "Clean the input CSV, check which sites are live, and pre-filter emails "
      "(syntax / disposable / duplicates) so only good rows go to the paid tool.",
@@ -50,6 +56,11 @@ STEPS = [
      "Add AI personalization columns (subject lines, opening line, industry, "
      "platform, suggested services…) to your final Reoon data — CSV or Google Sheet.",
      "ai_enrich_gui.py", True),
+    ("+", "Split by category / industry",
+     "Take processed leads and write one file per category — Vertical, "
+     "categories or ai_industry, whichever your data has. Runs on a campaign "
+     "folder or any folder of CSVs.",
+     "split_by_category_gui.py", False),
 ]
 
 

@@ -6,22 +6,29 @@ from crawler.downloader import Downloader
 from extractor.extractor import Extractor
 from engine.priority_queue import PriorityQueue
 from config import (
-    BLOCKED_PAGE_STOP_THRESHOLD,
     CRAWLER_PAGE_WORKERS,
     CRAWL_DEPTH,
+    MAX_CONTACT_PAGES,
     MAX_PAGES,
 )
 
+# FAST MODE — the whole crawl is: homepage, then the contact page, and stop.
+#
+#   * Header and footer are part of the homepage DOM, so they are read without
+#     any extra request. Most sites therefore cost exactly ONE download.
+#   * If the homepage yields an email we return immediately and never fetch the
+#     contact page at all.
+#   * Otherwise we follow the contact link the homepage actually shows (it is
+#     guaranteed to exist), and only probe these paths blindly when there is no
+#     such link — a blind probe on a site without /contact costs a slow 404.
+#   * about / team / careers / privacy / terms are NOT visited. If an address is
+#     not on the homepage or the contact page, the site is left empty.
 SEED_PATHS = [
-    "contact", "contact-us", "contactus", "get-in-touch", "reach-us",
-    "connect", "contact-me", "contact-form",
-    "about", "about-us", "team", "our-team", "leadership", "staff",
-    "people", "management", "support", "help", "customer-service", "faq", "privacy",
-    "privacy-policy", "terms", "terms-and-conditions", "legal", "imprint",
-    "company", "our-company", "who-we-are", "locations", "offices",
-    "head-office", "sitemap", "sitemap.xml", "robots.txt", "humans.txt",
-    "security.txt", ".well-known/security.txt"
+    "contact", "contact-us",
 ]
+
+# Substrings that mark a homepage link as a contact page worth following.
+CONTACT_HINTS = ("contact", "get-in-touch", "getintouch", "reach-us", "connect")
 
 class Crawler:
     def __init__(self, downloader=None, extractor=None):
@@ -40,7 +47,8 @@ class Crawler:
         homepage_url = task.url
         task.mark_visited(homepage_url)
         
-        page = self.downloader.download(homepage_url, allow_alternates=True)
+        page = self.downloader.download(homepage_url, allow_alternates=True,
+                                        use_cf_bypass=True)
         if not page.success:
             print(f"[CRAWLER] Homepage failed for {homepage_url}. Ending crawl.")
             task.page_failed()
@@ -78,21 +86,42 @@ class Crawler:
             task.finish("INVALID_URL")
             return task
 
-        # Step 2: Seed the queue with the 25 key paths resolved against final homepage URL
-        for path in SEED_PATHS:
-            seed_url = urljoin(final_homepage_url, path)
-            # Ensure it is on the same domain and not visited yet
+        # STOP HERE if the homepage already gave us an address. Header and footer
+        # are part of the homepage DOM, so this is the common case — and it means
+        # most sites cost exactly ONE request.
+        if task.emails:
+            task.finish("EMAIL_FOUND")
+            print(f"[CRAWLER DONE] {task.url} -> EMAIL_FOUND on homepage "
+                  f"({len(task.emails)} email(s), 1 page)")
+            return task
+
+        # Step 2: the contact page. Prefer the link the homepage actually shows —
+        # it is guaranteed to exist. Only when the homepage exposes no contact
+        # link do we fall back to probing /contact and /contact-us blindly, which
+        # costs a slow 404 on the sites that don't have them.
+        seeded = 0
+        for link in (page.internal_links or []):
+            if seeded >= MAX_CONTACT_PAGES:
+                break
+            if not any(h in link.lower() for h in CONTACT_HINTS):
+                continue
             try:
-                parsed_seed = urlparse(seed_url)
-                if parsed_seed.netloc.lower().lstrip("www.") == base_domain:
-                    queue.push_auto(seed_url, depth=1)
+                if urlparse(link).netloc.lower().lstrip("www.") != base_domain:
+                    continue
             except Exception:
                 continue
+            queue.push_auto(link, depth=1)
+            seeded += 1
 
-        # Also push homepage discovered links
-        if page.internal_links:
-            for link in page.internal_links:
-                queue.push_auto(link, depth=1)
+        if not seeded:
+            for path in SEED_PATHS:
+                seed_url = urljoin(final_homepage_url, path)
+                try:
+                    parsed_seed = urlparse(seed_url)
+                    if parsed_seed.netloc.lower().lstrip("www.") == base_domain:
+                        queue.push_auto(seed_url, depth=1)
+                except Exception:
+                    continue
 
         # Step 3: Concurrent crawl loop for remaining pages
         max_workers = CRAWLER_PAGE_WORKERS
@@ -100,8 +129,8 @@ class Crawler:
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
             while active_futures or not queue.empty():
-                if self._should_stop_blocked(task):
-                    break
+                if task.emails or self._should_stop_blocked(task):
+                    break            # found one — nothing else is worth fetching
 
                 # Enqueue new download requests up to concurrency limit and page limit
                 while not queue.empty() and len(active_futures) < max_workers:
@@ -162,7 +191,7 @@ class Crawler:
                         print(f"[CRAWLER] Extraction error for {url}: {e}")
                         traceback.print_exc()
 
-                    if self._should_stop_blocked(task):
+                    if task.emails or self._should_stop_blocked(task):
                         break
 
                     if downloaded_page.blocked:
@@ -173,6 +202,19 @@ class Crawler:
                         for link in downloaded_page.internal_links:
                             if link not in task.visited:
                                 queue.push_auto(link, depth=depth + 1)
+
+        # Step 4: recovery fallback for sites the crawl left empty — Google
+        # search only, and only when it is explicitly switched on. Nothing is
+        # invented for a site with no findable address.
+        if not task.emails and task.pages_crawled > 0:
+            try:
+                from engine.fallback import apply_fallbacks
+                # Derive the domain from the final URL's netloc (fallback.clean_domain
+                # strips 'www.' safely), not the crawler's lstrip-based base_domain.
+                fb_netloc = urlparse(task.final_url or task.url).netloc or base_domain
+                apply_fallbacks(task, fb_netloc)
+            except Exception as e:
+                print(f"[CRAWLER] Fallback error for {base_domain}: {e}")
 
         # Set final crawl status
         if task.pages_crawled == 0 and task.pages_failed > 0:
@@ -191,13 +233,16 @@ class Crawler:
         return task
 
     def _should_stop_blocked(self, task):
-        # Only stop if homepage is blocked AND we've hit significant blocking
-        # Don't stop just because some pages are blocked - many false positives
+        """Give up early on a site that is just serving us block pages.
+
+        With the fast crawl there are only ever a couple of pages, so the old
+        '20 pages, 90% blocked' rule could never fire. Blocked homepage + every
+        page so far blocked + still nothing found is enough."""
         return (
             not task.emails
             and task.homepage_blocked
-            and task.pages_crawled >= 20  # Increased threshold - more lenient
-            and task.pages_blocked >= (task.pages_crawled * 0.9)  # 90% blocked to stop
+            and task.pages_crawled > 0
+            and task.pages_blocked >= task.pages_crawled
         )
 
     def _merge_result_to_task(self, task, result, page):

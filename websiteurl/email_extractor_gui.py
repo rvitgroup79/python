@@ -38,30 +38,43 @@ from tkinter import ttk, filedialog, messagebox
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import email_scraper
 import email_extract_core as core
+import email_extract_worker as worker
+import pipeline_layout as layout
 
 DEFAULT_WORKERS = 20
-DEFAULT_PAGES = 60      # deep engine: crawl many pages per site for max recall
+DEFAULT_PAGES = 3       # fast mode: homepage + up to 2 contact pages
 _THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 WORKER_SCRIPT = os.path.join(_THIS_DIR, "email_extract_worker.py")
-REGISTRY_FILE = os.path.join(_THIS_DIR, ".extractor_jobs.json")
+# The job registry lives in email_extract_core (core.JOBS_FILE) so the headless
+# worker and this window read and write the same list.
 
-# Deliverable #4 lives in this folder. When the input is a campaign's
-# "04_Stores_Without_Email" file, output nests under the SAME campaign so the
-# whole run stays together: <campaign>/06_Extracted_Emails/<name>_extracted.csv
-EXTRACT_DIR_NAME = "06_Extracted_Emails"
-NO_EMAIL_DIR_NAME = "04_Stores_Without_Email"
+# NO folder is created for extraction results. The addresses it finds are
+# Reoon-ready, so when the input comes from a campaign they go straight into
+# that campaign's 02_Active_Ready_For_Reoon, under one obvious name:
+#   <campaign>/02_Active_Ready_For_Reoon/Extracted_Emails_Ready_For_Reoon.csv
+# For a loose CSV anywhere else, the result is written beside it.
+# (All names come from pipeline_layout.py — the one place they are defined.)
+READY_FILENAME = layout.EXTRACTED_READY_FILENAME
+
+# Folders inside a campaign whose CSVs are extraction INPUTS.
+CAMPAIGN_INPUT_DIRS = (layout.DIR_NO_EMAIL, layout.DIR_CLEANED)
+
+
+def campaign_output_dir(input_dir: str) -> str:
+    """Where results for files in `input_dir` belong.
+
+    Inside a campaign -> that campaign's 02_Active_Ready_For_Reoon. Anywhere
+    else -> the folder the input is already in. Either way: no new folder."""
+    input_dir = os.path.abspath(input_dir)
+    if os.path.basename(input_dir) in CAMPAIGN_INPUT_DIRS:
+        return os.path.join(os.path.dirname(input_dir), layout.DIR_ACTIVE_READY)
+    return input_dir
 
 
 def default_output_for(input_path: str) -> str:
-    """Structured default output path for a chosen input file."""
-    d = os.path.dirname(os.path.abspath(input_path))
-    stem = os.path.splitext(os.path.basename(input_path))[0]
-    if os.path.basename(d) == NO_EMAIL_DIR_NAME:
-        # inside a campaign -> put alongside the other numbered folders
-        out_dir = os.path.join(os.path.dirname(d), EXTRACT_DIR_NAME)
-    else:
-        out_dir = os.path.join(d, EXTRACT_DIR_NAME)
-    return os.path.join(out_dir, f"{stem}_extracted.csv")
+    """The single file a run on `input_path` will leave behind."""
+    d = campaign_output_dir(os.path.dirname(os.path.abspath(input_path)))
+    return os.path.join(d, READY_FILENAME)
 
 
 class ExtractorApp(tk.Tk):
@@ -76,12 +89,18 @@ class ExtractorApp(tk.Tk):
 
         self.input_file = tk.StringVar()
         self.output_file = tk.StringVar()
+        self.batch_folder = tk.StringVar()
         self.url_col = tk.StringVar(value="website")
         self.email_col = tk.StringVar(value="emails")
         self.workers = tk.IntVar(value=DEFAULT_WORKERS)
         self.pages = tk.IntVar(value=DEFAULT_PAGES)
         self.only_missing = tk.BooleanVar(value=True)
         self.prefilter = tk.BooleanVar(value=True)
+        self.google_fallback = tk.BooleanVar(value=False)
+        # Restart-after-interruption. The checkbox reflects what is actually
+        # installed in the Startup folder, not a remembered preference.
+        self.autostart = tk.BooleanVar(value=worker.autostart_enabled())
+        self.unfinished_info = tk.StringVar(value="")
 
         self._build_ui()
         self._refresh_jobs()
@@ -126,9 +145,10 @@ class ExtractorApp(tk.Tk):
                     textvariable=self.workers).grid(row=r, column=1, sticky="w")
         r += 1
         ttk.Label(f, text="Pages per site:").grid(row=r, column=0, sticky="w", pady=3)
-        ttk.Spinbox(f, from_=1, to=200, increment=5, width=10,
+        ttk.Spinbox(f, from_=1, to=200, increment=1, width=10,
                     textvariable=self.pages).grid(row=r, column=1, sticky="w")
-        ttk.Label(f, text="(deep engine — 60 crawls many pages per site; lower = faster)",
+        ttk.Label(f, text="(homepage + contact page only — it stops as soon as an "
+                          "email is found; 3 is plenty)",
                   foreground="#777").grid(row=r, column=2, sticky="w", padx=6)
         r += 1
         ttk.Checkbutton(f, text="Only crawl rows with a missing email "
@@ -139,6 +159,12 @@ class ExtractorApp(tk.Tk):
         ttk.Checkbutton(f, text="After crawling, write a final "
                                "'_ready_for_reoon.csv' (role/dupe/syntax checked)",
                         variable=self.prefilter).grid(row=r, column=1,
+                        columnspan=2, sticky="w", pady=(0, 2))
+        r += 1
+        ttk.Checkbutton(f, text="Also try Google search for sites with no email "
+                               "(slow; Google blocks it after a few hundred queries "
+                               "— use only for small batches)",
+                        variable=self.google_fallback).grid(row=r, column=1,
                         columnspan=2, sticky="w", pady=(0, 2))
         r += 1
         btns = ttk.Frame(f)
@@ -152,9 +178,38 @@ class ExtractorApp(tk.Tk):
                                     command=self._merge_extracted)
         self.btn_merge.pack(side="left")
 
+        # ---- batch: whole folder ----------------------------------------- #
+        batch = ttk.LabelFrame(self, text="Or: extract a WHOLE FOLDER  (all "
+                               "top-level CSVs, one file at a time, resumable)")
+        batch.pack(fill="x", padx=16, pady=(2, 4))
+        bf = ttk.Frame(batch)
+        bf.pack(fill="x", padx=6, pady=6)
+        bf.columnconfigure(1, weight=1)
+        ttk.Label(bf, text="Folder:").grid(row=0, column=0, sticky="w")
+        ttk.Entry(bf, textvariable=self.batch_folder).grid(row=0, column=1, sticky="we", padx=4)
+        ttk.Button(bf, text="Choose folder…", command=self._pick_batch_folder).grid(
+            row=0, column=2, padx=2)
+        bb = ttk.Frame(batch)
+        bb.pack(fill="x", padx=6, pady=(0, 6))
+        self.btn_folder_fg = ttk.Button(bb, text="▶  Run folder here",
+                                        command=self._run_folder_foreground)
+        self.btn_folder_fg.pack(side="left")
+        self.btn_folder_bg = ttk.Button(bb, text="🚀  Run folder in background",
+                                        command=self._run_folder_background)
+        self.btn_folder_bg.pack(side="left", padx=8)
+        self.btn_folder_stop = ttk.Button(bb, text="Stop folder",
+                                          command=self._stop_batch_folder)
+        self.btn_folder_stop.pack(side="left")
+        ttk.Label(bb, text="Results go to the campaign's "
+                           f"{layout.DIR_ACTIVE_READY} (or beside the inputs). "
+                           "Re-run to resume — finished files are skipped. "
+                           "Subfolders ignored.",
+                  foreground="#777").pack(side="left", padx=10)
+
         # ---- background jobs panel --------------------------------------- #
         jobs = ttk.LabelFrame(self, text="Background jobs (keep running if you "
-                                         "close this window)")
+                                         "close this window; anything cut short "
+                                         "can be resumed below)")
         jobs.pack(fill="x", padx=16, pady=(6, 4))
         cols = ("file", "state", "progress", "found", "updated")
         self.tree = ttk.Treeview(jobs, columns=cols, show="headings", height=5)
@@ -170,6 +225,18 @@ class ExtractorApp(tk.Tk):
         ttk.Button(jb, text="Stop", command=self._stop_selected).pack(fill="x", pady=1)
         ttk.Button(jb, text="Open folder", command=self._open_selected).pack(fill="x", pady=1)
         ttk.Button(jb, text="Remove", command=self._remove_selected).pack(fill="x", pady=1)
+
+        # ---- restart what did not finish --------------------------------- #
+        res = ttk.Frame(jobs)
+        res.pack(side="bottom", fill="x", padx=6, pady=(0, 6))
+        self.btn_resume = ttk.Button(res, text="↻  Resume unfinished jobs",
+                                     command=self._resume_unfinished)
+        self.btn_resume.pack(side="left")
+        ttk.Checkbutton(res, text="Resume automatically after a Windows restart",
+                        variable=self.autostart,
+                        command=self._toggle_autostart).pack(side="left", padx=10)
+        ttk.Label(res, textvariable=self.unfinished_info,
+                  foreground="#a05a00").pack(side="left", padx=6)
 
         # ---- log + progress ---------------------------------------------- #
         bottom = ttk.LabelFrame(self, text="Progress log")
@@ -203,6 +270,170 @@ class ExtractorApp(tk.Tk):
         if path:
             self.output_file.set(path)
 
+    # -------------------------------------------------------- batch (folder)
+    def _pick_batch_folder(self):
+        d = filedialog.askdirectory(title="Choose a folder of CSVs to extract")
+        if d:
+            self.batch_folder.set(d)
+
+    def _batch_output_dir(self, folder):
+        """Same rule as a single file: into the campaign's 02 folder when the
+        input came from one, otherwise straight back into the input folder.
+        No folder is created. Our own results are skipped on a re-run (see
+        core.find_input_csvs), so writing beside the inputs is safe."""
+        return campaign_output_dir(folder)
+
+    def _folder_common_kw(self):
+        return dict(url_col=self.url_col.get().strip() or "website",
+                    email_col=self.email_col.get().strip() or "emails",
+                    workers=max(1, self.workers.get()),
+                    pages=max(1, self.pages.get()),
+                    only_missing=self.only_missing.get(),
+                    prefilter=self.prefilter.get(),
+                    google_fallback=self.google_fallback.get())
+
+    def _validate_folder(self):
+        folder = self.batch_folder.get().strip()
+        if not folder or not os.path.isdir(folder):
+            messagebox.showwarning("Pick a folder", "Choose a valid folder.")
+            return None
+        if not email_scraper.available():
+            messagebox.showerror("Crawler not found",
+                                 "email_extractor could not be found. Set the "
+                                 "EMAIL_EXTRACTOR_DIR environment variable.")
+            return None
+        files = core.find_input_csvs(folder)
+        if not files:
+            messagebox.showinfo("No CSVs",
+                                "No top-level CSV files found in that folder "
+                                "(subfolders are ignored).")
+            return None
+        return folder, files
+
+    def _run_folder_foreground(self):
+        if self.busy:
+            return
+        v = self._validate_folder()
+        if not v:
+            return
+        folder, files = v
+        out_dir = self._batch_output_dir(folder)
+        if not messagebox.askyesno(
+                "Run folder", f"{len(files)} top-level CSV file(s) found.\n\n"
+                f"Outputs -> {out_dir}\n\nRuns one file at a time; already-"
+                "finished files are skipped (resume). Start now?"):
+            return
+        try:
+            os.remove(core.batch_stop_path(out_dir))
+        except OSError:
+            pass
+        self.busy = True
+        for b in (self.btn_fg, self.btn_bg, self.btn_merge,
+                  self.btn_folder_fg, self.btn_folder_bg):
+            b.configure(state="disabled")
+        self.set_status("Batch starting…")
+        self.log("=" * 60)
+        self.log(f"[folder] {folder} -> {out_dir}  ({len(files)} files)")
+        kw = dict(self._folder_common_kw(),
+                  reject_roles=core.email_verifier.load_reject_roles(), dedupe=True)
+
+        def cb(data):
+            if "files_total" in data:
+                self.q.put(("progress", data.get("files_index", 0),
+                            max(data.get("files_total", 1), 1)))
+                self.set_status(f"[{data.get('files_index',0)}/"
+                                f"{data.get('files_total',0)}] "
+                                f"{data.get('current_file','')} — "
+                                f"done {data.get('files_done',0)}, "
+                                f"skipped {data.get('files_skipped',0)}")
+
+        def wrapped():
+            try:
+                summary = core.run_extraction_folder(
+                    folder, output_dir=out_dir, progress_cb=cb,
+                    log=lambda m: self.q.put(("log", m)), **kw)
+                self.q.put(("done", lambda: self._folder_done(out_dir, summary)))
+            except Exception:
+                self.q.put(("error", traceback.format_exc()))
+
+        threading.Thread(target=wrapped, daemon=True).start()
+
+    def _run_folder_background(self):
+        v = self._validate_folder()
+        if not v:
+            return
+        folder, files = v
+        if not os.path.isfile(WORKER_SCRIPT):
+            messagebox.showerror("Not found", f"Worker not found:\n{WORKER_SCRIPT}")
+            return
+        out_dir = self._batch_output_dir(folder)
+        try:
+            os.remove(core.batch_stop_path(out_dir))
+        except OSError:
+            pass
+        exe = sys.executable
+        pyw = os.path.join(os.path.dirname(exe), "pythonw.exe")
+        if os.path.isfile(pyw):
+            exe = pyw
+        cmd = [exe, WORKER_SCRIPT, "--folder", folder, "--output-dir", out_dir,
+               "--url-col", self.url_col.get().strip() or "website",
+               "--email-col", self.email_col.get().strip() or "emails",
+               "--workers", str(max(1, self.workers.get())),
+               "--pages", str(max(1, self.pages.get()))]
+        if not self.only_missing.get():
+            cmd.append("--all")
+        if not self.prefilter.get():
+            cmd.append("--no-prefilter")
+        if self.google_fallback.get():
+            cmd.append("--google")
+        flags = 0
+        if os.name == "nt":
+            flags = 0x00000008 | 0x00000200  # DETACHED_PROCESS | NEW_PROCESS_GROUP
+        try:
+            subprocess.Popen(cmd, cwd=_THIS_DIR, close_fds=True, creationflags=flags)
+        except Exception as e:
+            messagebox.showerror("Launch failed", str(e))
+            return
+        self._register_job(folder, out_dir, cmd=cmd, kind="folder")
+        self.log(f"[folder/background] {folder} -> {out_dir}  ({len(files)} files)")
+        self.set_status("Folder batch launched in background. Close this window "
+                        "any time; it keeps running. Re-run the folder to resume.")
+        messagebox.showinfo("Batch launched",
+                            f"{len(files)} file(s) will be processed one at a "
+                            f"time.\n\nOutputs -> {out_dir}\n\nYou can close this "
+                            "window; it keeps running and notifies you when done. "
+                            "Re-run the same folder to resume after any break.")
+
+    def _stop_batch_folder(self):
+        folder = self.batch_folder.get().strip()
+        if not folder:
+            return
+        out_dir = self._batch_output_dir(folder)
+        try:
+            os.makedirs(out_dir, exist_ok=True)
+            open(core.batch_stop_path(out_dir), "w").close()
+            self.set_status("Stop requested for the folder batch "
+                            "(finishes the row in flight, then stops).")
+        except Exception as e:
+            messagebox.showerror("Stop failed", str(e))
+
+    def _folder_done(self, out_dir, summary):
+        for b in (self.btn_fg, self.btn_bg, self.btn_merge,
+                  self.btn_folder_fg, self.btn_folder_bg):
+            b.configure(state="normal")
+        st = summary.get("state")
+        word = "stopped" if st == "stopped" else "complete"
+        self.set_status(f"Folder {word} — {summary.get('files_done',0)} extracted, "
+                        f"{summary.get('files_skipped',0)} skipped, "
+                        f"{summary.get('files_errored',0)} error(s).")
+        if messagebox.askyesno("Folder done", f"Folder extraction {word}.\n\n"
+                               f"Files total  : {summary.get('files_total',0)}\n"
+                               f"Extracted    : {summary.get('files_done',0)}\n"
+                               f"Already done : {summary.get('files_skipped',0)}\n"
+                               f"Errors       : {summary.get('files_errored',0)}\n\n"
+                               "Open the output folder?"):
+            os.startfile(out_dir)
+
     # ---------------------------------------------------------- log / queue
     def log(self, msg):
         self.q.put(("log", msg))
@@ -226,15 +457,15 @@ class ExtractorApp(tk.Tk):
                     self.progress.configure(maximum=max(item[2], 1), value=item[1])
                 elif kind == "done":
                     self.busy = False
-                    self.btn_fg.configure(state="normal")
-                    self.btn_bg.configure(state="normal")
-                    self.btn_merge.configure(state="normal")
+                    for b in (self.btn_fg, self.btn_bg, self.btn_merge,
+                              self.btn_folder_fg, self.btn_folder_bg):
+                        b.configure(state="normal")
                     item[1]()
                 elif kind == "error":
                     self.busy = False
-                    self.btn_fg.configure(state="normal")
-                    self.btn_bg.configure(state="normal")
-                    self.btn_merge.configure(state="normal")
+                    for b in (self.btn_fg, self.btn_bg, self.btn_merge,
+                              self.btn_folder_fg, self.btn_folder_bg):
+                        b.configure(state="normal")
                     messagebox.showerror("Error", item[1])
                     self.set_status("Error — see log.")
         except queue.Empty:
@@ -277,7 +508,8 @@ class ExtractorApp(tk.Tk):
                   only_missing=self.only_missing.get(),
                   prefilter=self.prefilter.get(),
                   reject_roles=core.email_verifier.load_reject_roles(),
-                  dedupe=True)
+                  dedupe=True,
+                  google_fallback=self.google_fallback.get())
 
         def cb(st):
             self.q.put(("progress", st.get("done", 0), st.get("total", 1)))
@@ -294,16 +526,18 @@ class ExtractorApp(tk.Tk):
         threading.Thread(target=wrapped, daemon=True).start()
 
     def _fg_done(self, out, summary):
+        final = summary.get("final_file", out)
         self.set_status(f"Complete — {summary.get('found',0)}/{summary.get('total',0)} "
                         f"sites, {summary.get('emails_added',0)} emails, "
                         f"{summary.get('still_empty',0)} empty.")
-        self.log(f"Saved -> {out}")
+        self.log(f"Saved -> {final}")
         self._refresh_jobs()
         extra = ""
         if "extracted_ready" in summary:
-            extra = (f"Ready for Reoon : {summary.get('extracted_ready',0)}\n"
+            extra = (f"Final emails    : {summary.get('extracted_ready',0)} "
+                     f"(max 5 per domain)\n"
                      f"Filtered out    : {summary.get('extracted_filtered',0)}\n"
-                     f"   (in <name>_ready_for_reoon.csv)\n\n")
+                     f"   -> {os.path.basename(final)}\n\n")
         if messagebox.askyesno("Done", "Extraction complete.\n\n"
                                f"Sites crawled : {summary.get('total',0)}\n"
                                f"With emails    : {summary.get('found',0)}\n"
@@ -311,7 +545,7 @@ class ExtractorApp(tk.Tk):
                                f"Still empty     : {summary.get('still_empty',0)}\n\n"
                                + extra +
                                "Open the output folder?"):
-            os.startfile(os.path.dirname(os.path.abspath(out)))
+            os.startfile(os.path.dirname(os.path.abspath(final)))
 
     # --------------------------------------------------------- background run
     def _run_background(self):
@@ -348,6 +582,8 @@ class ExtractorApp(tk.Tk):
             cmd.append("--all")
         if not self.prefilter.get():
             cmd.append("--no-prefilter")
+        if self.google_fallback.get():
+            cmd.append("--google")
         cmd += extra
 
         flags = 0
@@ -359,7 +595,9 @@ class ExtractorApp(tk.Tk):
             messagebox.showerror("Launch failed", str(e))
             return
 
-        self._register_job(inp, out)
+        # Store the command too: that is what lets "Resume unfinished jobs"
+        # (and the logon auto-resume) restart this exact run after a reboot.
+        self._register_job(inp, out, cmd=cmd)
         self.log(f"[background] launched -> {out}")
         self.set_status("Background job launched. You can close this window; it "
                         "keeps running and will notify you when done.")
@@ -374,15 +612,15 @@ class ExtractorApp(tk.Tk):
         start = (os.path.dirname(self.output_file.get().strip())
                  or os.path.dirname(self.input_file.get().strip()) or _THIS_DIR)
         folder = filedialog.askdirectory(
-            title="Select the 06_Extracted_Emails folder "
-                  "(or any folder of extracted CSVs)", initialdir=start)
+            title=f"Select the folder holding the extracted CSVs "
+                  f"(usually a campaign's {layout.DIR_ACTIVE_READY})",
+            initialdir=start)
         if not folder:
             return
-        root = (os.path.dirname(folder)
-                if os.path.basename(folder) == EXTRACT_DIR_NAME else folder)
+        # No new folder: the merged file is saved wherever you picked.
         out = filedialog.asksaveasfilename(
-            title="Save merged validated file", initialdir=root,
-            initialfile="All_Extracted_Ready_For_Reoon.csv",
+            title="Save merged validated file", initialdir=folder,
+            initialfile="All_" + READY_FILENAME,
             defaultextension=".csv", filetypes=[("CSV files", "*.csv")])
         if not out:
             return
@@ -419,25 +657,59 @@ class ExtractorApp(tk.Tk):
             os.startfile(os.path.dirname(os.path.abspath(s['out_path'])))
 
     # ------------------------------------------------------------- jobs store
+    # The registry itself lives in email_extract_core so the headless worker
+    # sees exactly the same list (that is what --resume-unfinished reads).
     def _load_registry(self):
-        try:
-            with open(REGISTRY_FILE, encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            return []
+        return core.load_jobs()
 
     def _save_registry(self, jobs):
-        try:
-            with open(REGISTRY_FILE, "w", encoding="utf-8") as f:
-                json.dump(jobs, f, indent=2)
-        except Exception:
-            pass
+        core.save_jobs(jobs)
 
-    def _register_job(self, inp, out):
-        jobs = self._load_registry()
-        jobs = [j for j in jobs if j.get("output") != out]  # de-dupe
-        jobs.append({"input": inp, "output": out, "started": time.time()})
-        self._save_registry(jobs)
+    def _register_job(self, inp, out, cmd=None, kind="file"):
+        """Record a launched job WITH the command that started it, so it can be
+        restarted later if it is interrupted."""
+        core.register_job(out, input_path=inp, cmd=cmd, kind=kind)
+
+    # ------------------------------------------------------ resume / autostart
+    def _resume_unfinished(self):
+        """Restart every job that was interrupted (reboot, crash, kill)."""
+        jobs = core.unfinished_jobs()
+        if not jobs:
+            messagebox.showinfo("Nothing to resume",
+                                "Every registered job is finished or was "
+                                "stopped on purpose.")
+            return
+        names = "\n".join(f"  • {os.path.basename(j.get('output',''))} "
+                          f"({core.job_state(j)})" for j in jobs[:12])
+        more = f"\n  … and {len(jobs) - 12} more" if len(jobs) > 12 else ""
+        if not messagebox.askyesno(
+                "Resume unfinished jobs?",
+                f"{len(jobs)} job(s) never finished:\n\n{names}{more}\n\n"
+                "Each one continues from its checkpoint — sites already "
+                "crawled are not crawled again.\n\nRestart them now?"):
+            return
+        started = worker.relaunch_unfinished(log=self.log)
+        self.set_status(f"Resumed {started} job(s) in the background.")
+        self._refresh_jobs()
+
+    def _toggle_autostart(self):
+        """Install/remove the Startup-folder shortcut that resumes unfinished
+        jobs at every logon."""
+        try:
+            if self.autostart.get():
+                path = worker.autostart_enable()
+                self.log(f"[auto-resume] installed -> {path}")
+                messagebox.showinfo(
+                    "Auto-resume is on",
+                    "Unfinished jobs will restart automatically the next time "
+                    "you log in to Windows.\n\nNote: nothing can run while the "
+                    "PC is off — the job continues once you log back in.")
+            else:
+                worker.autostart_disable()
+                self.log("[auto-resume] removed")
+        except Exception as e:
+            self.autostart.set(worker.autostart_enabled())
+            messagebox.showerror("Auto-resume", str(e))
 
     def _selected_output(self):
         sel = self.tree.selection()
@@ -480,7 +752,7 @@ class ExtractorApp(tk.Tk):
         for j in self._load_registry():
             out = j.get("output", "")
             st = core.read_status(out) or {}
-            state = st.get("state", "—")
+            state = core.job_state(j)
             total = st.get("total", 0)
             done = st.get("done", 0)
             found = st.get("found", "")
@@ -489,6 +761,11 @@ class ExtractorApp(tk.Tk):
             prog = f"{done}/{total}" if total else ""
             self.tree.insert("", "end", iid=out,
                              values=(os.path.basename(out), state, prog, found, upd_txt))
+
+        # Say plainly whether anything is sitting half-done.
+        n = len(core.unfinished_jobs())
+        self.unfinished_info.set(
+            f"{n} job(s) not finished — click Resume" if n else "")
         # auto-refresh while the window is open
         self.after(2500, self._refresh_jobs)
 

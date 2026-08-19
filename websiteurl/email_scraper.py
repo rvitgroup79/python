@@ -8,10 +8,11 @@ result_writer.py) and drive its Worker directly:
 
     Worker().process(url)  ->  WebsiteTask(.emails, .status)
 
-Shallow crawl: we cap pages (config.MAX_PAGES) so each site costs roughly the
-homepage + the top contact/about pages. The crawler already visits the homepage
-first, prioritises contact/about/team links, and stops the moment it finds an
-email — so a small page cap is enough to catch most findable addresses cheaply.
+Fast crawl: homepage, then its contact page, and stop. Header and footer are
+part of the homepage DOM, so they cost no extra request, and a homepage that
+yields an address ends the crawl right there — most sites are ONE download.
+about / team / careers / legal pages are not visited; if the address is not on
+the homepage or the contact page, the site is left empty.
 
 Nothing here imports the heavy crawler at module load; the Worker is built lazily
 on first use so this module is safe to import even if email_extractor is absent.
@@ -83,6 +84,26 @@ def _ensure_worker(max_pages: int):
         return _worker
 
 
+def set_options(*, google_fallback=None):
+    """Toggle the engine's fallback behaviour at runtime (before crawling).
+
+    Safe to call repeatedly; only the arguments you pass are changed. Reads the
+    same `config` module the crawler uses, so the flag takes effect on the next
+    site processed.
+
+    Google search is the only fallback left — the role-email fallback (info@,
+    sales@, contact@ … invented for every empty site) has been removed.
+    """
+    if EMAIL_EXTRACTOR_DIR not in sys.path:
+        sys.path.insert(0, EMAIL_EXTRACTOR_DIR)
+    try:
+        import config
+    except Exception:
+        return
+    if google_fallback is not None:
+        config.GOOGLE_FALLBACK = bool(google_fallback)
+
+
 def normalize_url(url) -> str | None:
     """Bare domains -> https://… ; strip stray leading slashes. None if empty."""
     u = str(url or "").strip()
@@ -93,12 +114,56 @@ def normalize_url(url) -> str | None:
     return u
 
 
-def scrape_one(url, max_pages: int = 60):
-    """Deep-crawl one site for emails (up to `max_pages` pages).
+def _domain_of(u) -> str:
+    """Bare registrable-ish domain for an URL/host (lowercased, no www/port)."""
+    from urllib.parse import urlparse
+    net = urlparse(str(u)).netloc if "://" in str(u) else str(u)
+    net = net.lower().split("/")[0].split(":")[0]
+    if net.startswith("www."):
+        net = net[4:]
+    return net
+
+
+def _rank_emails(task) -> list:
+    """Return the task's emails cleaned, deduped and BEST-FIRST.
+
+    Each address is first repaired (trailing junk glued onto the TLD is cut,
+    e.g. "gmail.comwhatsapp" -> "gmail.com") so the top-N cap keeps 5 clean,
+    distinct emails. Ranking: highest confidence first, then on-domain before
+    off-domain, then alpha. Every address here was really found on the site.
+    """
+    domain = _domain_of(task.final_url or task.url)
+    confs = getattr(task, "email_confidences", {}) or {}
+    try:
+        from email_verifier import repair_email
+    except Exception:
+        def repair_email(e):
+            return e
+
+    # Repair, then keep the highest confidence seen per cleaned address.
+    best_conf: dict[str, int] = {}
+    for e in task.emails:
+        conf = int(confs.get(e, confs.get(e.lower(), 0)) or 0)
+        clean = repair_email(e.lower())
+        if clean not in best_conf or conf > best_conf[clean]:
+            best_conf[clean] = conf
+
+    def keyf(email):
+        on_domain = bool(domain) and email.endswith("@" + domain)
+        return (-best_conf[email], 0 if on_domain else 1, email)
+
+    return sorted(best_conf, key=keyf)
+
+
+def scrape_one(url, max_pages: int = 3):
+    """Crawl one site for emails: homepage, then its contact page, stop.
+
+    `max_pages` is a hard cap on downloads per site (default 3 = homepage +
+    2 contact pages). The crawl returns as soon as an address is found.
 
     Returns (status, [emails]) where status is the crawler's task status
     (EMAIL_FOUND / NO_EMAIL_FOUND / CONTACT_FORM_ONLY / DEAD_SITE / ...), or an
-    error marker. Emails are lowercased and sorted; [] if none were found.
+    error marker. Emails are returned BEST-FIRST (see _rank_emails); [] if none.
     """
     norm = normalize_url(url)
     if not norm:
@@ -108,11 +173,11 @@ def scrape_one(url, max_pages: int = 60):
         task = worker.process(norm)
     except Exception as e:  # never let one bad site kill the batch
         return f"ERROR:{type(e).__name__}", []
-    return task.status, sorted(task.emails)
+    return task.status, _rank_emails(task)
 
 
 if __name__ == "__main__":
     # Quick manual test:  python email_scraper.py example.com [more.com ...]
     for arg in (sys.argv[1:] or ["example.com"]):
-        st, ems = scrape_one(arg, max_pages=60)
+        st, ems = scrape_one(arg, max_pages=3)
         print(f"{arg:40}  {st:18}  {ems}")

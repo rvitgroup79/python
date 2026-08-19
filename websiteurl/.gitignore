@@ -20,6 +20,10 @@ email-extractor-final-main/input/
 email-extractor-final-main/output/
 .extractor_jobs.json
 
+# Verified-domain cache (rebuildable local data, can get large)
+domain_status_cache.sqlite3
+domain_status_cache.sqlite3-*
+
 # Secrets — never commit real keys/credentials
 .env
 creds.json
@@ -30,3 +34,11 @@ creds.json
 .idea/
 Thumbs.db
 .DS_Store
+
+# Runtime state of the unattended runner — machine-specific, never shared.
+# The lock names a live pid; the registries hold local folder paths.
+.auto_pipeline.lock
+.auto_runs.json
+.extractor_jobs.json
+*.bak_*
+logs/

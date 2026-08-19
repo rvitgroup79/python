@@ -69,6 +69,35 @@ SYNTAX_RE = re.compile(
 # (e.g. user@host.123) — those just waste a credit.
 TLD_RE = re.compile(r"^(?:[A-Za-z]{2,24}|xn--[A-Za-z0-9]+)$")
 
+# Real TLD set (bundled from IANA) — used to REPAIR emails that have trailing
+# text glued onto a valid TLD, e.g. "gmail.comwhatsapp" -> "gmail.com". Having
+# the full list is what makes repair safe: ".community"/".company"/".agency" are
+# real TLDs, so they're never wrongly shortened to ".com".
+_TLDS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tlds.txt")
+
+# Fallback if the bundled file is missing — the most common TLDs so repair still
+# works for the frequent cases (kept intentionally broad for business domains).
+_FALLBACK_TLDS = {
+    "com", "net", "org", "co", "io", "in", "us", "uk", "au", "ca", "de", "fr",
+    "nl", "es", "it", "eu", "info", "biz", "me", "dev", "app", "xyz", "online",
+    "site", "store", "shop", "tech", "agency", "company", "community", "email",
+    "live", "world", "digital", "marketing", "solutions", "services", "group",
+    "edu", "gov", "gmail", "co.uk", "com.au",
+}
+
+
+def _load_tlds(path: str = _TLDS_FILE) -> set:
+    try:
+        with open(path, encoding="utf-8") as f:
+            tlds = {ln.strip().lower() for ln in f
+                    if ln.strip() and not ln.lstrip().startswith("#")}
+        return tlds or set(_FALLBACK_TLDS)
+    except OSError:
+        return set(_FALLBACK_TLDS)
+
+
+VALID_TLDS = _load_tlds()
+
 ROLE_LOCALS = {
     "info", "sales", "support", "admin", "administrator", "contact", "help",
     "office", "hello", "hi", "team", "billing", "accounts", "accounting",
@@ -171,6 +200,37 @@ class Result:
 # Core offline logic
 # --------------------------------------------------------------------------- #
 
+def repair_email(email: str) -> str:
+    """Salvage an address that has trailing text glued onto its TLD.
+
+    Scrapers concatenate an email with whatever follows it when there's no
+    separating whitespace in the HTML, e.g.
+        "jainsalesagency.je@gmail.comwhatsapp" -> "jainsalesagency.je@gmail.com"
+        "info@example.comHome"                 -> "info@example.com"
+        "sales@shop.co.ukcall now"             -> "sales@shop.co.uk"
+    Trailing digits/symbols are already stripped by extraction; this repairs
+    glued *letters*. We cut at the real TLD — the LONGEST valid IANA TLD the
+    final label starts with — so a genuine ".community" is never shortened to
+    ".com". Returns the email unchanged if nothing recognisable can be cut.
+    """
+    if "@" not in email:
+        return email
+    local, _, domain = email.rpartition("@")
+    if not local or "." not in domain:
+        return email
+    head, _, last = domain.rpartition(".")   # "gmail" , "comwhatsapp"
+    if not head:
+        return email
+    low = last.lower()
+    if low in VALID_TLDS:                     # final label already a real TLD
+        return email
+    # Longest valid TLD that `last` starts with (bias to keep the longer TLD).
+    for i in range(len(low), 1, -1):
+        if low[:i] in VALID_TLDS:
+            return f"{local}@{head}.{last[:i]}"
+    return email                              # no recognisable TLD to cut to
+
+
 def extract_emails(cell: str) -> list[str]:
     """Pull and clean every email out of a messy cell, in order, deduped."""
     if not cell:
@@ -181,6 +241,8 @@ def extract_emails(cell: str) -> list[str]:
         # ("+info@x" -> "info@x"). A '+' mid-local is a real tag, so only the
         # leading one is removed. Leading digits are kept (e.g. 3dshop7@...).
         e = e.strip(".").lower().lstrip("+")
+        # Cut trailing junk glued onto the TLD ("...gmail.comwhatsapp").
+        e = repair_email(e)
         if e and "@" in e and e not in seen:
             seen.add(e)
             out.append(e)

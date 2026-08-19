@@ -64,21 +64,14 @@ MAX_WORKERS = 20
 # CRAWLER SETTINGS
 # ==========================================================
 
-CRAWL_DEPTH = 3  # Increased from 2 - crawl deeper
-MAX_PAGES = 60  # Increased from 40 - crawl more pages per site
+# FAST MODE: homepage + contact page, nothing else. Header/footer live in the
+# homepage DOM, so they cost no extra request, and the crawl returns the moment
+# an address is found. Depth 1 = never follow links beyond the contact page.
+CRAWL_DEPTH = 1
+MAX_PAGES = 3            # homepage + at most MAX_CONTACT_PAGES
+MAX_CONTACT_PAGES = 2    # contact links followed from the homepage
 EXTRACT_TIMEOUT = 20
-CRAWLER_PAGE_WORKERS = 5  # Increased from 3 - more concurrent downloads
-BLOCKED_PAGE_STOP_THRESHOLD = 12  # No longer used with new logic
-
-# ==========================================================
-# IMPORTANT PAGES
-# ==========================================================
-
-IMPORTANT_PAGES = [
-    "", "contact", "contact-us", "about", "about-us", "team",
-    "staff", "leadership", "support", "careers", "privacy",
-    "terms", "legal", "imprint"
-]
+CRAWLER_PAGE_WORKERS = 2  # concurrent downloads within one site
 
 # ==========================================================
 # USER AGENT
@@ -108,3 +101,24 @@ EMAIL_REGEX = (
     r"[A-Za-z0-9.-]+\."
     r"[A-Za-z]{2,}"
 )
+
+# ==========================================================
+# FALLBACKS — run only for a site where the crawl found NO email
+# ==========================================================
+
+# NOTE: there is no role-email fallback any more. We used to invent info@,
+# sales@, contact@, hello@ and support@ for every site the crawl came up empty
+# on. Those addresses were guesses, not discoveries — they inflated every file
+# with five unverified rows per domain. A site with no findable email is now
+# simply left empty.
+
+# --- Google search fallback (OPT-IN — off by default) ---------------------
+# Runs `site:<domain> "@"` and scrapes emails from the results page. This
+# violates Google's ToS and gets CAPTCHA/IP-blocked after a few hundred queries,
+# so it is UNUSABLE on a 6.5-lakh run. Leave it OFF for bulk; only flip it on
+# for a small hand-picked batch (and expect Google to block it quickly). For
+# reliable search enrichment use a paid Search API instead.
+GOOGLE_FALLBACK = False
+GOOGLE_FALLBACK_DELAY = 3.0         # seconds between queries (be gentle)
+GOOGLE_FALLBACK_TIMEOUT = 8
+GOOGLE_SOURCE = "Google"

@@ -47,15 +47,20 @@ class Downloader:
         self.session.mount("https://", adapter)
         self.session.mount("http://", adapter)
 
-    def download(self, url, allow_alternates=False):
+    def download(self, url, allow_alternates=False, use_cf_bypass=False):
         """
         Download the page at the given URL with:
         - SSL retry (fallback to verify=False)
         - HTTP/HTTPS fallback
-        - Cloudflare bypass (cloudscraper)
+        - Cloudflare bypass (cloudscraper) — only when use_cf_bypass is set
         - Connection pooling
         - Thread safety (using Lock)
         - Response time & final URL tracking
+
+        `allow_alternates` (www <-> bare host) and `use_cf_bypass` are for the
+        HOMEPAGE only. On a contact page they are pure cost: if the homepage
+        loaded, the host and its protection are already known, and a /contact
+        that will not load is not worth a cloudscraper round-trip.
         """
         start = time.perf_counter()
 
@@ -89,7 +94,7 @@ class Downloader:
                     break
         
         # If still no response, try Cloudflare scraper as last resort
-        if response is None:
+        if response is None and use_cf_bypass:
             print(f"[DOWNLOADER] Attempting Cloudflare bypass for {url}...")
             response, last_error = self._request_with_cf_scraper(url)
 
